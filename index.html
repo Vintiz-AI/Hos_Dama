@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VALE · Marketing Hub — Powered by VintizAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── ROOT ── */
+:root{
+  --v900:#2e1065;--v800:#3b0f8f;--v700:#4c1d95;--v600:#6d28d9;
+  --v500:#7c3aed;--v400:#8b5cf6;--v300:#a78bfa;--v200:#c4b5fd;
+  --v100:#ede9fe;--v50:#f5f3ff;
+  --c600:#0891b2;--c500:#06b6d4;--c400:#22d3ee;--c100:#cffafe;
+  --a500:#f59e0b;--a400:#fbbf24;--a100:#fef3c7;
+  --g500:#10b981;--g100:#d1fae5;
+  --r500:#ef4444;--r100:#fee2e2;
+  --txt1:#1a0a3e;--txt2:#4a3a6e;--txt3:#7c6e9b;--txtm:#a89bc4;
+  --bg:#FAFAFF;--bgs:#F3F0FA;--bgss:#EFEBF8;--bgw:#ffffff;
+  --cb:rgba(139,92,246,0.12);
+  --cs:0 2px 8px rgba(76,29,149,0.07),0 12px 40px rgba(76,29,149,0.08);
+  --csh:0 8px 24px rgba(76,29,149,0.14),0 32px 80px rgba(76,29,149,0.12);
+  --fd:'Outfit',sans-serif;--fb:'DM Sans',sans-serif;--fm:'DM Mono',monospace;
+  --rm:14px;--rl:20px;--rxl:24px;
+  --sidebar:252px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:15px;scroll-behavior:smooth;}
+body{font-family:var(--fb);background:var(--bg);color:var(--txt2);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+::selection{background:var(--v500);color:#fff;}
+
+/* ── LAYOUT ── */
+.shell{display:flex;min-height:100vh;}
+
+/* ── SIDEBAR ── */
+aside{
+  width:var(--sidebar);flex-shrink:0;position:fixed;top:0;left:0;height:100vh;
+  background:linear-gradient(180deg,#1a0a3e 0%,#2e1065 45%,#1e0a50 100%);
+  display:flex;flex-direction:column;z-index:100;
+  border-right:1px solid rgba(167,139,250,0.1);
+  box-shadow:4px 0 40px rgba(0,0,0,0.25);
+}
+.sb-logo{padding:28px 22px 20px;border-bottom:1px solid rgba(167,139,250,0.12);}
+.sb-logo-mark{
+  display:flex;align-items:center;gap:11px;
+}
+.sb-logo-icon{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--v500),var(--c500));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(124,58,237,0.45);
+  flex-shrink:0;
+}
+.sb-logo-icon svg{width:22px;height:22px;}
+.sb-logo-name{font-family:var(--fd);font-weight:800;font-size:1.25rem;color:#fff;letter-spacing:-0.5px;line-height:1;}
+.sb-logo-tag{font-size:0.65rem;color:var(--v300);font-family:var(--fm);font-weight:500;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;}
+
+.sb-client{margin:16px 14px 0;background:rgba(255,255,255,0.05);border:1px solid rgba(167,139,250,0.15);border-radius:12px;padding:12px 14px;}
+.sb-client-label{font-size:0.62rem;color:var(--txtm);font-family:var(--fm);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.sb-client-name{font-family:var(--fd);font-weight:700;font-size:0.9rem;color:#fff;}
+.sb-client-meta{font-size:0.7rem;color:var(--v300);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;}
+.sb-dot{width:6px;height:6px;border-radius:50%;background:var(--g500);display:inline-block;animation:pulse-dot 2s ease-in-out infinite;}
+
+nav{flex:1;padding:20px 14px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;}
+.nav-section-label{font-size:0.62rem;color:var(--v300);font-family:var(--fm);letter-spacing:1.8px;text-transform:uppercase;padding:14px 10px 6px;font-weight:500;}
+.nav-item{
+  display:flex;align-items:center;gap:11px;padding:11px 13px;
+  border-radius:11px;cursor:pointer;transition:all .22s cubic-bezier(.16,1,.3,1);
+  border:none;background:none;width:100%;text-align:left;color:rgba(255,255,255,0.6);
+  font-family:var(--fb);font-size:0.88rem;font-weight:500;position:relative;
+}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.9);}
+.nav-item.active{
+  background:linear-gradient(135deg,rgba(124,58,237,0.4),rgba(6,182,212,0.15));
+  color:#fff;font-weight:600;
+  box-shadow:0 2px 12px rgba(124,58,237,0.25);
+  border:1px solid rgba(167,139,250,0.2);
+}
+.nav-item.active .nav-icon{color:var(--v300);}
+.nav-icon{font-size:1rem;width:20px;text-align:center;flex-shrink:0;}
+.nav-badge{margin-left:auto;font-size:0.6rem;font-weight:800;font-family:var(--fm);padding:2px 7px;border-radius:100px;letter-spacing:0.5px;}
+.nb-cyan{background:rgba(6,182,212,0.2);color:var(--c400);}
+.nb-amber{background:rgba(245,158,11,0.2);color:var(--a400);}
+.nb-violet{background:rgba(124,58,237,0.25);color:var(--v300);}
+.nb-red{background:rgba(239,68,68,0.2);color:#f87171;}
+
+.sb-footer{padding:16px 18px;border-top:1px solid rgba(167,139,250,0.1);}
+.sb-footer-brand{font-size:0.68rem;color:rgba(255,255,255,0.3);font-family:var(--fm);text-align:center;letter-spacing:0.5px;}
+.sb-footer-brand span{color:var(--v300);}
+
+/* ── MAIN ── */
+main{margin-left:var(--sidebar);flex:1;min-height:100vh;background:var(--bg);position:relative;}
+
+/* mesh bg */
+.bg-mesh{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 30% 10%,rgba(139,92,246,0.06),transparent 55%),
+    radial-gradient(ellipse 50% 40% at 80% 80%,rgba(6,182,212,0.04),transparent 50%);
+}
+
+/* ── TOPBAR ── */
+.topbar{
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;border-bottom:1px solid var(--cb);background:rgba(250,250,255,0.85);
+  backdrop-filter:blur(16px);position:sticky;top:0;z-index:50;
+}
+.topbar-left{display:flex;align-items:center;gap:12px;}
+.topbar-page{font-family:var(--fd);font-size:1.1rem;font-weight:700;color:var(--txt1);}
+.topbar-path{font-size:0.78rem;color:var(--txtm);font-family:var(--fm);}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.topbar-live{display:flex;align-items:center;gap:6px;font-size:0.72rem;color:var(--g500);font-weight:700;font-family:var(--fm);background:var(--g100);padding:5px 12px;border-radius:100px;}
+.topbar-clock{font-family:var(--fm);font-size:0.78rem;color:var(--txtm);}
+.topbar-avatar{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--v500),var(--c500));display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:#fff;cursor:pointer;}
+
+/* ── CONTENT ── */
+.content{padding:28px 32px 120px;position:relative;z-index:1;}
+
+/* ── VIEWS ── */
+.view{display:none;}
+.view.active{display:block;animation:fadeUp .4s cubic-bezier(.16,1,.3,1);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SECTION HEADER ── */
+.sec-head{margin-bottom:24px;}
+.sec-label{font-size:0.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--v500);font-family:var(--fm);display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.sec-label::before{content:'';width:18px;height:2.5px;background:linear-gradient(90deg,var(--v500),var(--c500));border-radius:2px;}
+.sec-title{font-family:var(--fd);font-size:1.5rem;font-weight:800;color:var(--txt1);line-height:1.2;letter-spacing:-0.3px;}
+.sec-sub{font-size:0.85rem;color:var(--txt3);margin-top:6px;}
+
+/* ── CARDS ── */
+.card{background:var(--bgw);border:1px solid var(--cb);border-radius:var(--rl);box-shadow:var(--cs);padding:22px;position:relative;overflow:hidden;transition:box-shadow .3s;}
+.card:hover{box-shadow:var(--csh);}
+.card-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--rl) var(--rl) 0 0;}
+.ca-v{background:linear-gradient(90deg,var(--v500),var(--v300));}
+.ca-c{background:linear-gradient(90deg,var(--c600),var(--c400));}
+.ca-a{background:linear-gradient(90deg,var(--a500),var(--a400));}
+.ca-g{background:linear-gradient(90deg,var(--g500),#34d399);}
+
+/* ── KPI CARDS ── */
+.kpi-grid{display:grid;gap:16px;margin-bottom:24px;}
+.kpi-4{grid-template-columns:repeat(4,1fr);}
+.kpi-3{grid-template-columns:repeat(3,1fr);}
+.kpi-card{
+  background:var(--bgw);border:1px solid var(--cb);border-radius:var(--rl);
+  padding:20px;position:relative;overflow:hidden;transition:all .25s;cursor:default;
+}
+.kpi-card:hover{transform:translateY(-3px);box-shadow:var(--csh);}
+.kpi-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:14px;flex-shrink:0;}
+.ki-v{background:var(--v100);}
+.ki-c{background:var(--c100);}
+.ki-a{background:var(--a100);}
+.ki-g{background:var(--g100);}
+.kpi-label{font-size:0.72rem;color:var(--txtm);font-family:var(--fm);font-weight:600;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:6px;}
+.kpi-val{font-family:var(--fd);font-size:1.9rem;font-weight:800;color:var(--txt1);line-height:1;margin-bottom:8px;}
+.kpi-val sup{font-size:1rem;font-weight:600;}
+.kpi-trend{font-size:0.75rem;font-weight:700;display:flex;align-items:center;gap:4px;}
+.trend-up{color:var(--g500);}
+.trend-dn{color:var(--r500);}
+.trend-nn{color:var(--txtm);}
+.kpi-glow{position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;opacity:0.06;}
+.gv{background:var(--v500);}
+.gc{background:var(--c500);}
+.ga{background:var(--a500);}
+.gg{background:var(--g500);}
+
+/* ── TWO / THREE COL ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:18px;}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:18px;}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:18px;margin-bottom:18px;}
+
+/* ── MODULE BANNER ── */
+.mod-banner{
+  border-radius:var(--rxl);padding:28px 32px;margin-bottom:24px;
+  display:flex;align-items:center;gap:20px;position:relative;overflow:hidden;
+}
+.mod-banner-icon{font-size:2.5rem;flex-shrink:0;z-index:1;}
+.mod-banner-text{z-index:1;}
+.mod-banner-title{font-family:var(--fd);font-size:1.4rem;font-weight:800;color:#fff;line-height:1.2;margin-bottom:5px;}
+.mod-banner-sub{font-size:0.82rem;color:rgba(255,255,255,0.72);font-weight:500;}
+.mod-banner-action{margin-left:auto;z-index:1;flex-shrink:0;}
+.mb-exec{background:linear-gradient(135deg,#3b0f8f,#6d28d9,#06b6d4);}
+.mb-audit{background:linear-gradient(135deg,#2e1065,#4c1d95,#7c3aed);}
+.mb-intel{background:linear-gradient(135deg,#451a03,#92400e,#f59e0b);}
+.mb-glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 100% at 80% 50%,rgba(255,255,255,0.08),transparent);}
+
+/* ── PROGRESS BARS ── */
+.pbar-wrap{margin-bottom:12px;}
+.pbar-head{display:flex;justify-content:space-between;margin-bottom:5px;}
+.pbar-name{font-size:0.8rem;font-weight:600;color:var(--txt2);}
+.pbar-val{font-size:0.78rem;font-weight:700;font-family:var(--fm);}
+.pbar-track{height:7px;background:var(--bgs);border-radius:100px;overflow:hidden;}
+.pbar-fill{height:100%;border-radius:100px;transition:width 1.2s cubic-bezier(.16,1,.3,1);}
+.pf-v{background:linear-gradient(90deg,var(--v600),var(--v400));}
+.pf-c{background:linear-gradient(90deg,var(--c600),var(--c400));}
+.pf-a{background:linear-gradient(90deg,var(--a500),var(--a400));}
+.pf-g{background:linear-gradient(90deg,var(--g500),#34d399);}
+.pf-r{background:linear-gradient(90deg,var(--r500),#f87171);}
+
+/* ── TABLES ── */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:0.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--txtm);font-family:var(--fm);padding:8px 12px;border-bottom:1.5px solid var(--cb);text-align:left;white-space:nowrap;}
+.tbl td{padding:11px 12px;font-size:0.82rem;color:var(--txt2);border-bottom:1px solid rgba(139,92,246,0.06);}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--v50);}
+.td-name{font-weight:700;color:var(--txt1);}
+.td-mono{font-family:var(--fm);font-size:0.75rem;}
+
+/* ── BADGES ── */
+.bdg{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:100px;font-size:0.68rem;font-weight:800;font-family:var(--fm);letter-spacing:0.3px;}
+.bdg-v{background:var(--v100);color:var(--v600);}
+.bdg-c{background:var(--c100);color:var(--c600);}
+.bdg-a{background:var(--a100);color:#92400e;}
+.bdg-g{background:var(--g100);color:#065f46;}
+.bdg-r{background:var(--r100);color:#991b1b;}
+.bdg-txt{background:var(--bgss);color:var(--txt3);}
+
+/* ── STATUS DOTS ── */
+.sdot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.sd-g{background:var(--g500);}
+.sd-a{background:var(--a500);}
+.sd-r{background:var(--r500);}
+.sd-v{background:var(--v400);}
+.sd-c{background:var(--c400);}
+
+/* ── CHANNEL TAGS ── */
+.ch-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;font-size:0.7rem;font-weight:700;}
+.ch-google{background:#e8f0fe;color:#1a73e8;}
+.ch-meta{background:#e7f0fd;color:#1877f2;}
+.ch-web{background:var(--g100);color:#065f46;}
+.ch-direct{background:var(--bgss);color:var(--txt3);}
+.ch-wa{background:#d9fdd3;color:#128c7e;}
+
+/* ── COUNTRY FLAGS ── */
+.flag-pill{display:inline-flex;align-items:center;gap:4px;font-size:0.78rem;font-weight:600;color:var(--txt2);}
+
+/* ── FUNNEL ── */
+.funnel{display:flex;flex-direction:column;gap:6px;padding:8px 0;}
+.fn-step{display:flex;align-items:center;gap:12px;cursor:pointer;}
+.fn-bar-wrap{flex:1;position:relative;}
+.fn-bar{height:40px;border-radius:10px;display:flex;align-items:center;padding:0 14px;transition:all .3s;position:relative;overflow:hidden;}
+.fn-bar:hover{filter:brightness(1.06);transform:scaleX(1.01);}
+.fn-label{font-size:0.8rem;font-weight:700;color:#fff;z-index:1;white-space:nowrap;}
+.fn-count{font-family:var(--fm);font-size:0.72rem;font-weight:500;color:rgba(255,255,255,0.8);z-index:1;margin-left:auto;}
+.fn-pct{font-family:var(--fm);font-size:0.7rem;color:var(--txtm);width:40px;text-align:right;flex-shrink:0;}
+.fn-num{font-family:var(--fd);font-size:1.1rem;font-weight:800;color:var(--txt1);width:50px;text-align:right;flex-shrink:0;}
+
+/* ── SCORE BARS ── */
+.score-ring{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;font-family:var(--fd);font-size:0.85rem;font-weight:800;}
+.sr-high{background:var(--g100);color:#065f46;border:2px solid #34d399;}
+.sr-mid{background:var(--a100);color:#92400e;border:2px solid var(--a400);}
+.sr-low{background:var(--r100);color:#991b1b;border:2px solid #f87171;}
+
+/* ── ALERTS ── */
+.alert-card{border-radius:var(--rm);padding:14px 16px;display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;border:1px solid;cursor:pointer;transition:all .2s;}
+.alert-card:hover{transform:translateX(4px);}
+.alert-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.alert-high{background:var(--r100);border-color:rgba(239,68,68,0.2);}
+.alert-high .alert-icon{background:rgba(239,68,68,0.15);}
+.alert-med{background:var(--a100);border-color:rgba(245,158,11,0.2);}
+.alert-med .alert-icon{background:rgba(245,158,11,0.15);}
+.alert-info{background:var(--v50);border-color:var(--cb);}
+.alert-info .alert-icon{background:var(--v100);}
+.alert-title{font-size:0.82rem;font-weight:700;color:var(--txt1);margin-bottom:2px;}
+.alert-desc{font-size:0.74rem;color:var(--txt3);line-height:1.4;}
+.alert-time{font-family:var(--fm);font-size:0.65rem;color:var(--txtm);margin-left:auto;flex-shrink:0;white-space:nowrap;}
+
+/* ── SPARKLINE ── */
+.sparkline{width:80px;height:28px;}
+
+/* ── KPI META TABLE ── */
+.kmt-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(139,92,246,0.07);}
+.kmt-row:last-child{border-bottom:none;}
+.kmt-name{font-size:0.8rem;font-weight:600;color:var(--txt2);flex:1;}
+.kmt-meta{font-size:0.72rem;font-family:var(--fm);color:var(--txtm);}
+.kmt-val{font-family:var(--fd);font-size:1rem;font-weight:800;min-width:50px;text-align:right;}
+.kmt-sem{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.sem-g{background:var(--g500);}
+.sem-a{background:var(--a500);}
+.sem-r{background:var(--r500);}
+
+/* ── HEATMAP ── */
+.heatmap{display:grid;grid-template-columns:40px repeat(7,1fr);gap:4px;font-family:var(--fm);font-size:0.62rem;}
+.hm-cell{height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.6rem;}
+.hm-label{height:28px;display:flex;align-items:center;color:var(--txtm);font-size:0.65rem;font-weight:600;}
+.hm-0{background:var(--bgss);}
+.hm-1{background:rgba(124,58,237,0.15);}
+.hm-2{background:rgba(124,58,237,0.3);}
+.hm-3{background:rgba(124,58,237,0.5);}
+.hm-4{background:rgba(124,58,237,0.7);}
+.hm-5{background:rgba(124,58,237,0.9);}
+.hm-day{display:flex;align-items:center;justify-content:center;color:var(--txt3);height:28px;font-size:0.65rem;font-weight:700;}
+
+/* ── INSIGHT CARD ── */
+.insight{
+  background:linear-gradient(135deg,var(--v50),rgba(207,250,254,0.5));
+  border:1px solid var(--cb);border-radius:var(--rm);padding:14px 16px;
+  display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;
+}
+.insight-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px;}
+.insight-text{font-size:0.8rem;color:var(--txt2);line-height:1.55;}
+.insight-text strong{color:var(--v600);}
+
+/* ── ROI TABLE ── */
+.roi-row{display:grid;grid-template-columns:120px 1fr 1fr 1fr 1fr;gap:8px;align-items:center;padding:11px 14px;border-radius:10px;margin-bottom:4px;transition:background .2s;}
+.roi-row:hover{background:var(--v50);}
+.roi-head{font-size:0.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--txtm);font-family:var(--fm);padding:6px 14px;margin-bottom:2px;}
+.roi-best{background:var(--g100);border:1px solid rgba(16,185,129,0.15);}
+
+/* ── PREDICTION CARD ── */
+.pred-lead{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--cb);margin-bottom:8px;transition:all .2s;cursor:pointer;}
+.pred-lead:hover{background:var(--v50);border-color:var(--v200);}
+.pred-avatar{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--fd);font-size:0.85rem;flex-shrink:0;}
+.pred-prob-bar{flex:1;height:5px;background:var(--bgss);border-radius:100px;overflow:hidden;margin-top:5px;}
+.pred-prob-fill{height:100%;border-radius:100px;}
+.prob-high{background:linear-gradient(90deg,var(--g500),#34d399);}
+.prob-mid{background:linear-gradient(90deg,var(--a500),var(--a400));}
+.prob-low{background:linear-gradient(90deg,var(--r500),#f87171);}
+
+/* ── COUNTRY BENCHMARK ── */
+.country-card{background:var(--bgw);border:1px solid var(--cb);border-radius:var(--rl);padding:20px;text-align:center;position:relative;overflow:hidden;}
+.cc-flag{font-size:2.2rem;margin-bottom:10px;display:block;}
+.cc-name{font-family:var(--fd);font-size:0.85rem;font-weight:700;color:var(--txt1);margin-bottom:12px;}
+.cc-kpi{font-family:var(--fd);font-size:1.6rem;font-weight:800;line-height:1;margin-bottom:3px;}
+.cc-klabel{font-size:0.68rem;color:var(--txtm);font-family:var(--fm);}
+.cc-top{background:linear-gradient(180deg,rgba(16,185,129,0.04),transparent);border-color:rgba(16,185,129,0.2);}
+
+/* ── REPORT CARD ── */
+.report-card{background:var(--bgw);border:1px solid var(--cb);border-radius:var(--rm);padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:8px;transition:all .2s;cursor:pointer;}
+.report-card:hover{transform:translateX(5px);border-color:var(--v300);}
+.report-icon{width:42px;height:42px;border-radius:11px;background:var(--v100);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.report-name{font-size:0.85rem;font-weight:700;color:var(--txt1);}
+.report-meta{font-size:0.72rem;color:var(--txtm);font-family:var(--fm);}
+.report-status{margin-left:auto;flex-shrink:0;}
+
+/* ── FLOATING BUTTONS ── */
+.fab-zone{position:fixed;bottom:28px;right:28px;display:flex;flex-direction:column;align-items:flex-end;gap:12px;z-index:200;}
+.fab-chat{
+  width:58px;height:58px;border-radius:18px;
+  background:linear-gradient(135deg,var(--v600),var(--c500));
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(124,58,237,0.4),0 2px 8px rgba(124,58,237,0.2);
+  transition:all .3s cubic-bezier(.16,1,.3,1);
+  font-size:1.4rem;position:relative;
+  animation:float-fab 3.5s ease-in-out infinite;
+}
+.fab-chat:hover{transform:translateY(-4px) scale(1.08);box-shadow:0 12px 40px rgba(124,58,237,0.5);}
+.fab-notif{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--r500);border:2.5px solid var(--bgw);font-size:0.55rem;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--fm);}
+
+.fab-action{
+  display:flex;align-items:center;gap:9px;padding:11px 20px;border-radius:14px;
+  border:none;cursor:pointer;font-family:var(--fb);font-size:0.82rem;font-weight:700;
+  box-shadow:0 4px 16px rgba(76,29,149,0.15);
+  transition:all .25s cubic-bezier(.16,1,.3,1);white-space:nowrap;
+}
+.fab-action:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(76,29,149,0.22);}
+.fa-primary{background:linear-gradient(135deg,var(--v600),var(--v400));color:#fff;}
+.fa-secondary{background:var(--bgw);color:var(--v600);border:1.5px solid var(--v200);}
+.fa-cyan{background:linear-gradient(135deg,var(--c600),var(--c500));color:#fff;}
+.fa-amber{background:linear-gradient(135deg,#92400e,var(--a500));color:#fff;}
+
+@keyframes float-fab{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+@keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+/* ── CHAT PANEL ── */
+.chat-overlay{
+  position:fixed;bottom:100px;right:28px;width:380px;
+  background:var(--bgw);border-radius:24px;
+  border:1px solid var(--cb);
+  box-shadow:0 20px 80px rgba(76,29,149,0.18),0 4px 20px rgba(76,29,149,0.1);
+  z-index:300;
+  display:flex;flex-direction:column;
+  transform:translateY(20px) scale(0.96);opacity:0;pointer-events:none;
+  transition:all .3s cubic-bezier(.16,1,.3,1);
+  max-height:560px;
+}
+.chat-overlay.open{transform:translateY(0) scale(1);opacity:1;pointer-events:all;}
+.chat-header{
+  padding:18px 20px;border-bottom:1px solid var(--cb);
+  background:linear-gradient(135deg,#3b0f8f,#6d28d9,var(--c600));
+  border-radius:24px 24px 0 0;display:flex;align-items:center;gap:12px;
+}
+.chat-avatar{
+  width:40px;height:40px;border-radius:12px;
+  background:rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;
+}
+.chat-hname{font-family:var(--fd);font-weight:800;font-size:1rem;color:#fff;}
+.chat-hstatus{font-size:0.7rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:5px;margin-top:2px;}
+.chat-hstatus::before{content:'';width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0;}
+.chat-close{margin-left:auto;background:rgba(255,255,255,0.15);border:none;color:#fff;width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.chat-close:hover{background:rgba(255,255,255,0.25);}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:240px;max-height:340px;}
+.chat-messages::-webkit-scrollbar{width:4px;}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--v200);border-radius:4px;}
+.msg{max-width:82%;font-size:0.82rem;line-height:1.5;}
+.msg-bot{align-self:flex-start;}
+.msg-user{align-self:flex-end;}
+.msg-bubble{padding:10px 14px;border-radius:16px;}
+.msg-bot .msg-bubble{
+  background:var(--bgs);color:var(--txt1);border-radius:4px 16px 16px 16px;
+  border:1px solid var(--cb);
+}
+.msg-user .msg-bubble{
+  background:linear-gradient(135deg,var(--v600),var(--v400));
+  color:#fff;border-radius:16px 16px 4px 16px;
+}
+.msg-bot-name{font-size:0.62rem;color:var(--txtm);font-weight:700;font-family:var(--fm);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:4px;}
+.typing{display:flex;gap:4px;align-items:center;padding:12px 16px;}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:var(--v300);animation:typing-anim 1.2s ease-in-out infinite;}
+.typing-dot:nth-child(2){animation-delay:.2s;}
+.typing-dot:nth-child(3){animation-delay:.4s;}
+@keyframes typing-anim{0%,100%{opacity:.3;transform:translateY(0);}50%{opacity:1;transform:translateY(-3px);}}
+.chat-chips{padding:0 14px 10px;display:flex;flex-wrap:wrap;gap:6px;}
+.chip{padding:5px 12px;background:var(--v50);border:1px solid var(--v200);border-radius:100px;font-size:0.72rem;font-weight:600;color:var(--v600);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.chip:hover{background:var(--v100);border-color:var(--v300);}
+.chat-input-row{padding:14px;border-top:1px solid var(--cb);display:flex;gap:8px;align-items:center;}
+.chat-input{flex:1;padding:10px 14px;border:1.5px solid var(--cb);border-radius:12px;font-size:0.82rem;font-family:var(--fb);color:var(--txt1);background:var(--bgs);outline:none;transition:border-color .2s;}
+.chat-input:focus{border-color:var(--v400);}
+.chat-send{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--v600),var(--v400));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;transition:all .2s;flex-shrink:0;}
+.chat-send:hover{transform:scale(1.08);box-shadow:0 4px 14px rgba(124,58,237,0.4);}
+
+/* ── LIVE CONV ITEM ── */
+.conv-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--cb);margin-bottom:6px;cursor:pointer;transition:all .2s;}
+.conv-item:hover{background:var(--v50);border-color:var(--v200);}
+.conv-avatar{width:38px;height:38px;border-radius:11px;font-family:var(--fd);font-weight:800;font-size:0.82rem;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.conv-name{font-size:0.82rem;font-weight:700;color:var(--txt1);}
+.conv-meta{font-size:0.72rem;color:var(--txtm);}
+.conv-status{margin-left:auto;text-align:right;flex-shrink:0;}
+.conv-time{font-family:var(--fm);font-size:0.65rem;color:var(--txtm);}
+.conv-stage{font-size:0.68rem;font-weight:700;font-family:var(--fm);}
+
+/* ── SVG CHARTS ── */
+.donut-wrap{display:flex;align-items:center;gap:20px;}
+.donut-legend{display:flex;flex-direction:column;gap:8px;flex:1;}
+.dl-item{display:flex;align-items:center;gap:8px;font-size:0.78rem;}
+.dl-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+.dl-name{color:var(--txt2);flex:1;}
+.dl-val{font-weight:700;color:var(--txt1);font-family:var(--fm);}
+
+/* ── OVERVIEW MINI CARDS ── */
+.module-card{
+  border-radius:var(--rl);padding:24px;cursor:pointer;
+  transition:all .3s cubic-bezier(.16,1,.3,1);border:1px solid transparent;
+  position:relative;overflow:hidden;
+}
+.module-card:hover{transform:translateY(-5px);}
+.mc-exec{background:linear-gradient(150deg,#f0e8ff,#e0d5ff);border-color:rgba(124,58,237,0.2);}
+.mc-exec:hover{box-shadow:0 16px 40px rgba(124,58,237,0.2);}
+.mc-audit{background:linear-gradient(150deg,#e8dfff,#d5c9fa);border-color:rgba(109,40,217,0.2);}
+.mc-audit:hover{box-shadow:0 16px 40px rgba(109,40,217,0.18);}
+.mc-intel{background:linear-gradient(150deg,#fef9ec,#fde8a0);border-color:rgba(245,158,11,0.25);}
+.mc-intel:hover{box-shadow:0 16px 40px rgba(245,158,11,0.2);}
+.mc-icon{font-size:2rem;margin-bottom:12px;}
+.mc-title{font-family:var(--fd);font-size:1rem;font-weight:800;color:var(--txt1);margin-bottom:5px;}
+.mc-desc{font-size:0.78rem;color:var(--txt3);line-height:1.5;}
+.mc-cta{margin-top:14px;font-size:0.75rem;font-weight:700;color:var(--v600);display:flex;align-items:center;gap:4px;}
+
+/* ── PIPELINE CHART ── */
+.pipeline-stage{margin-bottom:10px;}
+.ps-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.ps-label{font-size:0.78rem;font-weight:700;color:var(--txt2);}
+.ps-count{font-family:var(--fm);font-size:0.72rem;color:var(--txtm);}
+.ps-bar{height:28px;border-radius:8px;display:flex;align-items:center;padding:0 10px;transition:width 1s cubic-bezier(.16,1,.3,1);}
+.ps-label-in{font-size:0.72rem;font-weight:700;color:#fff;margin-left:auto;}
+
+/* ── OVERVIEW ACTIVITY ── */
+.activity-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(139,92,246,0.07);}
+.activity-item:last-child{border-bottom:none;}
+.activity-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;}
+.activity-text{font-size:0.78rem;color:var(--txt2);line-height:1.45;}
+.activity-text strong{color:var(--txt1);}
+.activity-time{font-family:var(--fm);font-size:0.65rem;color:var(--txtm);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+
+
+/* ── HANDOFF MODAL ── */
+.hf-overlay{position:fixed;inset:0;background:rgba(26,10,62,0.55);z-index:400;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(4px);}
+.hf-overlay.open{opacity:1;pointer-events:all;}
+.hf-box{background:var(--bgw);border-radius:24px;width:540px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(76,29,149,0.22);transform:scale(.94);transition:transform .28s cubic-bezier(.16,1,.3,1);}
+.hf-overlay.open .hf-box{transform:scale(1);}
+.hf-head{padding:22px 26px;background:linear-gradient(135deg,#3b0f8f,#6d28d9,#06b6d4);border-radius:24px 24px 0 0;display:flex;align-items:center;gap:14px;}
+.hf-head-av{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.hf-head-name{font-family:var(--fd);font-weight:800;font-size:1.1rem;color:#fff;}
+.hf-head-meta{font-size:0.75rem;color:rgba(255,255,255,0.72);margin-top:3px;}
+.hf-close{margin-left:auto;background:rgba(255,255,255,0.15);border:none;color:#fff;width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
+.hf-close:hover{background:rgba(255,255,255,0.25);}
+.hf-body{padding:22px 26px;}
+.hf-section{margin-bottom:18px;}
+.hf-section-title{font-size:0.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--txtm);font-family:var(--fm);margin-bottom:10px;}
+.hf-kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.hf-kpi{background:var(--bgs);border:1px solid var(--cb);border-radius:11px;padding:12px;text-align:center;}
+.hf-kpi-val{font-family:var(--fd);font-weight:800;font-size:1.2rem;color:var(--txt1);}
+.hf-kpi-lbl{font-size:0.62rem;color:var(--txtm);font-family:var(--fm);margin-top:2px;}
+.hf-timeline{display:flex;flex-direction:column;gap:0;}
+.hf-tl-item{display:flex;gap:12px;position:relative;}
+.hf-tl-item:not(:last-child)::before{content:'';position:absolute;left:12px;top:26px;width:1.5px;height:calc(100% - 6px);background:var(--cb);}
+.hf-tl-dot{width:25px;height:25px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;flex-shrink:0;margin-top:2px;}
+.hf-tl-text{font-size:0.79rem;color:var(--txt2);padding-bottom:14px;line-height:1.5;}
+.hf-tl-text strong{color:var(--txt1);}
+.hf-tl-time{font-family:var(--fm);font-size:0.65rem;color:var(--txtm);white-space:nowrap;}
+.hf-objeciones{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
+.hf-obj{padding:5px 11px;border-radius:100px;font-size:0.72rem;font-weight:700;background:var(--v50);border:1px solid var(--cb);color:var(--v600);}
+.hf-rep-select{width:100%;padding:11px 14px;border:1.5px solid var(--cb);border-radius:11px;font-family:var(--fb);font-size:0.88rem;color:var(--txt1);background:var(--bgs);outline:none;cursor:pointer;margin-bottom:12px;}
+.hf-rep-select:focus{border-color:var(--v400);}
+.hf-actions{display:flex;gap:10px;justify-content:flex-end;padding-top:14px;border-top:1px solid var(--cb);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){.kpi-4{grid-template-columns:repeat(2,1fr);}.g3{grid-template-columns:1fr 1fr;}.g21,.g12,.g2{grid-template-columns:1fr;}}
+
+/* ── SCROLL ── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-thumb{background:var(--v200);border-radius:6px;}
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="shell">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside>
+  <div class="sb-logo">
+    <div class="sb-logo-mark">
+      <div class="sb-logo-icon">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M4 28 L10 28 L14 12 L18 28 L22 8 L26 28 L30 14 L34 28 L40 28 L44 28" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="sb-logo-name">VALE</div>
+        <div class="sb-logo-tag">Marketing Hub</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb-client">
+    <div class="sb-client-label">Cliente Activo</div>
+    <div class="sb-client-name" id="clientName">Empresa Demo B2B</div>
+    <div class="sb-client-meta">
+      <span><span class="sb-dot"></span> Live</span>
+      <span>🇨🇴 🇲🇽 🇵🇪</span>
+      <span>SF Sync</span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-section-label">Visión</div>
+    <button class="nav-item active" onclick="showView('overview')">
+      <span class="nav-icon">◎</span> Resumen Ejecutivo
+    </button>
+
+    <div class="nav-section-label">Ecosistema VALE</div>
+    <button class="nav-item" onclick="showView('ejecucion')">
+      <span class="nav-icon">⚡</span> Ejecución
+      <span class="nav-badge nb-cyan">Live</span>
+    </button>
+    <button class="nav-item" onclick="showView('auditoria')">
+      <span class="nav-icon">🔍</span> Auditoría
+      <span class="nav-badge nb-amber">4 alertas</span>
+    </button>
+    <button class="nav-item" onclick="showView('inteligencia')">
+      <span class="nav-icon">🧠</span> Inteligencia
+      <span class="nav-badge nb-violet">BI</span>
+    </button>
+
+    <div class="nav-section-label">Config</div>
+    <button class="nav-item" onclick="showView('config')">
+      <span class="nav-icon">⚙</span> Configuración
+    </button>
+  </nav>
+
+  <div class="sb-footer">
+    <div class="sb-footer-brand">Powered by <span>VintizAI</span> · v2.4</div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<main>
+  <div class="topbar">
+    <div class="topbar-left">
+      <div>
+        <div class="topbar-page" id="pageTitle">Resumen Ejecutivo</div>
+        <div class="topbar-path" id="pagePath">VALE · Marketing Hub · Overview</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-live"><span class="sb-dot"></span> Tiempo real</div>
+      <div class="topbar-clock" id="clockEl">--:--:--</div>
+      <div class="topbar-avatar">OS</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+<!-- ═══ OVERVIEW ═══ -->
+<div id="view-overview" class="view active">
+  <div class="sec-head">
+    <div class="sec-label">Dashboard Principal</div>
+    <div class="sec-title">Buen día, Oscar 👋</div>
+    <div class="sec-sub">Aquí está el pulso de tu operación WhatsApp LATAM — hoy, en tiempo real.</div>
+  </div>
+
+  <div class="kpi-grid kpi-4">
+    <div class="kpi-card">
+      <div class="kpi-glow gv"></div>
+      <div class="kpi-icon ki-v">💬</div>
+      <div class="kpi-label">Leads del Mes</div>
+      <div class="kpi-val">1,247</div>
+      <div class="kpi-trend trend-up">↑ +23% vs mes ant.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-glow gc"></div>
+      <div class="kpi-icon ki-c">🎯</div>
+      <div class="kpi-label">Tasa Conversión</div>
+      <div class="kpi-val">18.4<sup>%</sup></div>
+      <div class="kpi-trend trend-up">↑ +3.1pp vs meta</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-glow ga"></div>
+      <div class="kpi-icon ki-a">💰</div>
+      <div class="kpi-label">Pipeline Activo</div>
+      <div class="kpi-val"><sup>$</sup>284K</div>
+      <div class="kpi-trend trend-up">↑ +$47K esta semana</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-glow gg"></div>
+      <div class="kpi-icon ki-g">📅</div>
+      <div class="kpi-label">Demos Agendadas</div>
+      <div class="kpi-val">38</div>
+      <div class="kpi-trend trend-up">↑ +12 vs sem ant.</div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="module-card mc-exec" onclick="showView('ejecucion')">
+      <div class="mc-icon">⚡</div>
+      <div class="mc-title">Frente de Ejecución</div>
+      <div class="mc-desc">24 conversaciones activas · Agente VALE operando · 3 países · Salesforce sincronizado</div>
+      <div class="mc-cta">Ver módulo completo →</div>
+    </div>
+    <div class="module-card mc-audit" onclick="showView('auditoria')">
+      <div class="mc-icon">🔍</div>
+      <div class="mc-title">Frente de Auditoría</div>
+      <div class="mc-desc">Funnel auditado · 4 alertas activas · Score promedio 82/100 · Drop-off mapeado</div>
+      <div class="mc-cta">Ver módulo completo →</div>
+    </div>
+    <div class="module-card mc-intel" onclick="showView('inteligencia')">
+      <div class="mc-icon">🧠</div>
+      <div class="mc-title">Frente de Inteligencia</div>
+      <div class="mc-desc">ROI por canal · Predicción de cierre · Insights automáticos · Reporte semanal listo</div>
+      <div class="mc-cta">Ver módulo completo →</div>
+    </div>
+  </div>
+
+  <div class="g21">
+    <div class="card">
+      <div class="card-accent ca-v"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:1rem;color:var(--txt1);margin-bottom:16px;">📈 Pipeline WhatsApp — Hoy</div>
+      <div class="pipeline-stage"><div class="ps-head"><span class="ps-label">Iniciadas</span><span class="ps-count">1,247 leads</span></div><div class="ps-bar" style="width:100%;background:linear-gradient(90deg,var(--v500),var(--v300));"><span class="ps-label-in">100%</span></div></div>
+      <div class="pipeline-stage"><div class="ps-head"><span class="ps-label">Calificadas</span><span class="ps-count">748 leads</span></div><div class="ps-bar" style="width:60%;background:linear-gradient(90deg,var(--c600),var(--c400));"><span class="ps-label-in">60%</span></div></div>
+      <div class="pipeline-stage"><div class="ps-head"><span class="ps-label">Demo Agendada</span><span class="ps-count">230 leads</span></div><div class="ps-bar" style="width:18.5%;background:linear-gradient(90deg,var(--a500),var(--a400));"><span class="ps-label-in">18.5%</span></div></div>
+      <div class="pipeline-stage"><div class="ps-head"><span class="ps-label">Propuesta Enviada</span><span class="ps-count">96 leads</span></div><div class="ps-bar" style="width:7.7%;background:linear-gradient(90deg,var(--g500),#34d399);"><span class="ps-label-in">7.7%</span></div></div>
+      <div class="pipeline-stage"><div class="ps-head"><span class="ps-label">Cerradas Ganadas</span><span class="ps-count">229 deals</span></div><div class="ps-bar" style="width:18.4%;background:linear-gradient(90deg,#065f46,var(--g500));"><span class="ps-label-in">18.4%</span></div></div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-c"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:1rem;color:var(--txt1);margin-bottom:14px;">⚡ Actividad Reciente</div>
+      <div class="activity-item">
+        <div class="activity-icon" style="background:var(--g100);">✅</div>
+        <div class="activity-text"><strong>Lead calificado</strong> — México · Google Ads · Valentina abrió seguimiento</div>
+        <div class="activity-time">hace 2 min</div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-icon" style="background:var(--v100);">📅</div>
+        <div class="activity-text"><strong>Demo agendada</strong> — Colombia · Meta Ads · Rep CO asignado</div>
+        <div class="activity-time">hace 11 min</div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-icon" style="background:var(--a100);">⚠️</div>
+        <div class="activity-text"><strong>Alerta auditoría</strong> — Lead MX sin respuesta +2h · Riesgo de abandono</div>
+        <div class="activity-time">hace 28 min</div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-icon" style="background:var(--c100);">🔄</div>
+        <div class="activity-text"><strong>Salesforce sync</strong> — 14 oportunidades actualizadas automáticamente</div>
+        <div class="activity-time">hace 45 min</div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-icon" style="background:var(--g100);">💰</div>
+        <div class="activity-text"><strong>Deal cerrado</strong> — Perú · $8,400 USD · Handoff exitoso a humano</div>
+        <div class="activity-time">hace 1h 12m</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /overview -->
+
+
+<!-- ═══ EJECUCIÓN ═══ -->
+<div id="view-ejecucion" class="view">
+  <div class="mod-banner mb-exec">
+    <div class="mb-glow"></div>
+    <div class="mod-banner-icon">⚡</div>
+    <div class="mod-banner-text">
+      <div class="mod-banner-title">Frente de Ejecución</div>
+      <div class="mod-banner-sub">El agente VALE opera, atiende y enruta — tú ves todo en tiempo real</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid kpi-4" style="margin-bottom:20px">
+    <div class="kpi-card"><div class="kpi-glow gc"></div><div class="kpi-icon ki-c">💬</div><div class="kpi-label">Conversaciones Activas</div><div class="kpi-val">24</div><div class="kpi-trend trend-up">↑ 8 nuevas hoy</div></div>
+    <div class="kpi-card"><div class="kpi-glow gv"></div><div class="kpi-icon ki-v">⚡</div><div class="kpi-label">1ª Respuesta VALE</div><div class="kpi-val">18<sup>s</sup></div><div class="kpi-trend trend-up">✓ Meta <30s</div></div>
+    <div class="kpi-card"><div class="kpi-glow gg"></div><div class="kpi-icon ki-g">🤖</div><div class="kpi-label">Resueltas por IA</div><div class="kpi-val">74<sup>%</sup></div><div class="kpi-trend trend-up">↑ Sin intervención</div></div>
+    <div class="kpi-card"><div class="kpi-glow ga"></div><div class="kpi-icon ki-a">🔗</div><div class="kpi-label">SF Sync</div><div class="kpi-val"><span style="font-size:1rem;color:var(--g500)">●</span> OK</div><div class="kpi-trend trend-nn">Hace 12 seg</div></div>
+  </div>
+
+  <!-- 1.1 Conversaciones en Vivo -->
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-accent ca-c"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div style="font-family:var(--fd);font-weight:800;font-size:1rem;color:var(--txt1)">💬 Conversaciones en Vivo</div>
+      <span class="bdg bdg-c">24 activas</span>
+    </div>
+    <div id="convList">
+      <div class="conv-item" onclick="openHandoff('CR','Carlos Rodríguez','MX','G Ads','CALIFICANDO','#7c3aed','#a78bfa','87','12000','19')">
+        <div class="conv-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">CR</div>
+        <div style="flex:1"><div class="conv-name">Carlos Rodríguez</div><div class="conv-meta"><span class="ch-tag ch-google">G Ads</span> · 🇲🇽 México · Valentina</div></div>
+        <div class="conv-status" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+          <div class="conv-time">hace 2 min</div>
+          <div class="conv-stage" style="color:var(--a500)">CALIFICANDO</div>
+          <button onclick="event.stopPropagation();openHandoff('CR','Carlos Rodríguez','MX','G Ads','CALIFICANDO','#7c3aed','#a78bfa','87','12000','19')" style="padding:3px 9px;background:var(--v100);border:1px solid var(--v200);border-radius:7px;font-size:0.62rem;font-weight:700;color:var(--v600);cursor:pointer;white-space:nowrap">🤝 Pasar a Rep</button>
+        </div>
+      </div>
+      <div class="conv-item" onclick="openHandoff('AL','Ana López','CO','Meta Ads','DEMO AGENDADA','#06b6d4','#22d3ee','96','7200','5')">
+        <div class="conv-avatar" style="background:linear-gradient(135deg,#06b6d4,#22d3ee)">AL</div>
+        <div style="flex:1"><div class="conv-name">Ana López</div><div class="conv-meta"><span class="ch-tag ch-meta">Meta</span> · 🇨🇴 Colombia · Valentina</div></div>
+        <div class="conv-status" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+          <div class="conv-time">hace 5 min</div>
+          <div class="conv-stage" style="color:var(--g500)">DEMO AGENDADA</div>
+          <button onclick="event.stopPropagation();openHandoff('AL','Ana López','CO','Meta Ads','DEMO AGENDADA','#06b6d4','#22d3ee','96','7200','5')" style="padding:3px 9px;background:var(--g100);border:1px solid rgba(16,185,129,0.2);border-radius:7px;font-size:0.62rem;font-weight:700;color:#065f46;cursor:pointer;white-space:nowrap">🤝 Pasar a Rep</button>
+        </div>
+      </div>
+      <div class="conv-item" onclick="openHandoff('MP','Miguel Paredes','PE','Web','PROPUESTA','#f59e0b','#fbbf24','54','8400','8')">
+        <div class="conv-avatar" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">MP</div>
+        <div style="flex:1"><div class="conv-name">Miguel Paredes</div><div class="conv-meta"><span class="ch-tag ch-web">Web</span> · 🇵🇪 Perú · Valentina</div></div>
+        <div class="conv-status" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+          <div class="conv-time">hace 8 min</div>
+          <div class="conv-stage" style="color:var(--v500)">PROPUESTA</div>
+          <button onclick="event.stopPropagation();openHandoff('MP','Miguel Paredes','PE','Web','PROPUESTA','#f59e0b','#fbbf24','54','8400','8')" style="padding:3px 9px;background:var(--v100);border:1px solid var(--v200);border-radius:7px;font-size:0.62rem;font-weight:700;color:var(--v600);cursor:pointer;white-space:nowrap">🤝 Pasar a Rep</button>
+        </div>
+      </div>
+      <div class="conv-item">
+        <div class="conv-avatar" style="background:linear-gradient(135deg,#10b981,#34d399)">ST</div>
+        <div style="flex:1"><div class="conv-name">Sofía Torres</div><div class="conv-meta"><span class="ch-tag ch-direct">Directo</span> · 🇲🇽 México · Rep MX</div></div>
+        <div class="conv-status" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+          <div class="conv-time">hace 14 min</div>
+          <div class="conv-stage" style="color:var(--c500)">HUMANO</div>
+          <span style="padding:3px 9px;background:var(--g100);border-radius:7px;font-size:0.62rem;font-weight:700;color:#065f46">✓ Asignada</span>
+        </div>
+      </div>
+      <div class="conv-item" onclick="openHandoff('JM','Jorge Medina','CO','G Ads','SIN RESPUESTA','#ef4444','#f87171','22','5100','19')">
+        <div class="conv-avatar" style="background:linear-gradient(135deg,#ef4444,#f87171)">JM</div>
+        <div style="flex:1"><div class="conv-name">Jorge Medina</div><div class="conv-meta"><span class="ch-tag ch-google">G Ads</span> · 🇨🇴 Colombia · Valentina</div></div>
+        <div class="conv-status" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+          <div class="conv-time">hace 19 min</div>
+          <div class="conv-stage" style="color:var(--r500)">⚠ SIN RESP</div>
+          <button onclick="event.stopPropagation();openHandoff('JM','Jorge Medina','CO','G Ads','SIN RESPUESTA','#ef4444','#f87171','22','5100','19')" style="padding:3px 9px;background:var(--r100);border:1px solid rgba(239,68,68,0.2);border-radius:7px;font-size:0.62rem;font-weight:700;color:#991b1b;cursor:pointer;white-space:nowrap">🚨 Intervenir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.2 Atribución + 1.3 Enrutamiento -->
+  <div class="g2">
+    <div class="card">
+      <div class="card-accent ca-v"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:16px">📡 Atribución Multi-fuente</div>
+      <div class="donut-wrap">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="40" fill="none" stroke="#F3F0FA" stroke-width="18"/>
+          <circle cx="55" cy="55" r="40" fill="none" stroke="#6d28d9" stroke-width="18" stroke-dasharray="100.5 150.8" stroke-dashoffset="0" transform="rotate(-90 55 55)"/>
+          <circle cx="55" cy="55" r="40" fill="none" stroke="#06b6d4" stroke-width="18" stroke-dasharray="60.3 150.8" stroke-dashoffset="-100.5" transform="rotate(-90 55 55)"/>
+          <circle cx="55" cy="55" r="40" fill="none" stroke="#f59e0b" stroke-width="18" stroke-dasharray="37.7 150.8" stroke-dashoffset="-160.8" transform="rotate(-90 55 55)"/>
+          <circle cx="55" cy="55" r="40" fill="none" stroke="#10b981" stroke-width="18" stroke-dasharray="25.1 150.8" stroke-dashoffset="-198.5" transform="rotate(-90 55 55)"/>
+          <text x="55" y="51" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="13" fill="#1a0a3e">1,247</text>
+          <text x="55" y="63" text-anchor="middle" font-family="DM Mono" font-size="7" fill="#7c6e9b">LEADS</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="dl-item"><div class="dl-dot" style="background:#6d28d9"></div><span class="dl-name">Google Ads</span><span class="dl-val">40%</span></div>
+          <div class="dl-item"><div class="dl-dot" style="background:#06b6d4"></div><span class="dl-name">Meta Ads</span><span class="dl-val">24%</span></div>
+          <div class="dl-item"><div class="dl-dot" style="background:#f59e0b"></div><span class="dl-name">Web Orgánico</span><span class="dl-val">15%</span></div>
+          <div class="dl-item"><div class="dl-dot" style="background:#10b981"></div><span class="dl-name">Directo WhatsApp</span><span class="dl-val">10%</span></div>
+          <div class="dl-item"><div class="dl-dot" style="background:#a78bfa"></div><span class="dl-name">Referidos</span><span class="dl-val">11%</span></div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--cb)">
+        <table class="tbl">
+          <thead><tr><th>Fuente</th><th>Leads</th><th>Demos</th><th>CPL</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ch-tag ch-google">G Ads</span></td><td class="td-mono">499</td><td class="td-mono td-name">97</td><td class="td-mono">$18</td></tr>
+            <tr><td><span class="ch-tag ch-meta">Meta</span></td><td class="td-mono">299</td><td class="td-mono">52</td><td class="td-mono">$24</td></tr>
+            <tr><td><span class="ch-tag ch-web">Web</span></td><td class="td-mono">187</td><td class="td-mono">44</td><td class="td-mono">$0</td></tr>
+            <tr><td><span class="ch-tag ch-direct">Directo</span></td><td class="td-mono">125</td><td class="td-mono">37</td><td class="td-mono">$0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent ca-c"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:16px">🌎 Enrutamiento por País</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px">
+        <div style="text-align:center;background:var(--v50);border-radius:12px;padding:14px 8px;border:1px solid var(--cb)">
+          <div style="font-size:1.8rem;margin-bottom:4px">🇨🇴</div>
+          <div style="font-family:var(--fd);font-weight:800;font-size:1.3rem;color:var(--v600)">487</div>
+          <div style="font-size:0.65rem;color:var(--txtm);font-family:var(--fm)">LEADS</div>
+          <div style="margin-top:8px"><span class="bdg bdg-g">●  LIVE</span></div>
+        </div>
+        <div style="text-align:center;background:var(--c100);border-radius:12px;padding:14px 8px;border:1px solid rgba(6,182,212,0.2)">
+          <div style="font-size:1.8rem;margin-bottom:4px">🇲🇽</div>
+          <div style="font-family:var(--fd);font-weight:800;font-size:1.3rem;color:var(--c600)">512</div>
+          <div style="font-size:0.65rem;color:var(--txtm);font-family:var(--fm)">LEADS</div>
+          <div style="margin-top:8px"><span class="bdg bdg-c">●  LIVE</span></div>
+        </div>
+        <div style="text-align:center;background:var(--a100);border-radius:12px;padding:14px 8px;border:1px solid rgba(245,158,11,0.2)">
+          <div style="font-size:1.8rem;margin-bottom:4px">🇵🇪</div>
+          <div style="font-family:var(--fd);font-weight:800;font-size:1.3rem;color:#92400e">248</div>
+          <div style="font-size:0.65rem;color:var(--txtm);font-family:var(--fm)">LEADS</div>
+          <div style="margin-top:8px"><span class="bdg bdg-a">●  LIVE</span></div>
+        </div>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Rep</th><th>País</th><th>Activas</th><th>Cierre</th><th>T.Resp</th></tr></thead>
+        <tbody>
+          <tr><td class="td-name">Camilo R.</td><td>🇨🇴</td><td class="td-mono">9</td><td class="td-mono" style="color:var(--g500)">22%</td><td class="td-mono">1m 24s</td></tr>
+          <tr><td class="td-name">Fernanda M.</td><td>🇲🇽</td><td class="td-mono">11</td><td class="td-mono" style="color:var(--g500)">19%</td><td class="td-mono">2m 05s</td></tr>
+          <tr><td class="td-name">Rodrigo V.</td><td>🇵🇪</td><td class="td-mono">4</td><td class="td-mono" style="color:var(--a500)">14%</td><td class="td-mono">3m 41s</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 1.4 Salesforce + 1.5 KPIs + 1.6 Handoff -->
+  <div class="g3">
+    <div class="card">
+      <div class="card-accent ca-v"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.9rem;color:var(--txt1);margin-bottom:14px">🔗 Salesforce Sync</div>
+      <div style="background:var(--g100);border-radius:10px;padding:12px 14px;margin-bottom:12px;border:1px solid rgba(16,185,129,0.2)">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="sdot sd-g"></span>
+          <span style="font-size:0.78rem;font-weight:700;color:#065f46">Integración activa</span>
+        </div>
+        <div style="font-size:0.68rem;color:#047857;font-family:var(--fm);margin-top:4px">Última sync: hace 12 segundos</div>
+      </div>
+      <table class="tbl" style="font-size:0.75rem">
+        <thead><tr><th>Oportunidad</th><th>Etapa SF</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td class="td-name">Ana L. – CO</td><td><span class="bdg bdg-g">Demo</span></td><td class="td-mono">$7.2K</td></tr>
+          <tr><td class="td-name">Carlos R. – MX</td><td><span class="bdg bdg-a">Propuesta</span></td><td class="td-mono">$12K</td></tr>
+          <tr><td class="td-name">Miguel P. – PE</td><td><span class="bdg bdg-v">Negociación</span></td><td class="td-mono">$8.4K</td></tr>
+          <tr><td class="td-name">Sofía T. – MX</td><td><span class="bdg bdg-c">Calificado</span></td><td class="td-mono">$5.8K</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;font-size:0.72rem;color:var(--txtm);text-align:center;font-family:var(--fm)">↑ 14 oportunidades creadas hoy automáticamente</div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent ca-g"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.9rem;color:var(--txt1);margin-bottom:14px">⚡ KPIs de Ejecución</div>
+      <div class="pbar-wrap"><div class="pbar-head"><span class="pbar-name">Contactación</span><span class="pbar-val" style="color:var(--g500)">87%</span></div><div class="pbar-track"><div class="pbar-fill pf-g" style="width:87%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-head"><span class="pbar-name">Calificación IA</span><span class="pbar-val" style="color:var(--v500)">63%</span></div><div class="pbar-track"><div class="pbar-fill pf-v" style="width:63%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-head"><span class="pbar-name">Respuesta &lt;30s</span><span class="pbar-val" style="color:var(--c600)">94%</span></div><div class="pbar-track"><div class="pbar-fill pf-c" style="width:94%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-head"><span class="pbar-name">Flujos sin error</span><span class="pbar-val" style="color:var(--g500)">99.1%</span></div><div class="pbar-track"><div class="pbar-fill pf-g" style="width:99%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-head"><span class="pbar-name">SF Sync uptime</span><span class="pbar-val" style="color:var(--g500)">100%</span></div><div class="pbar-track"><div class="pbar-fill pf-g" style="width:100%"></div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent ca-a"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.9rem;color:var(--txt1);margin-bottom:14px">🤝 Handoffs a Humano</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+        <div style="text-align:center;background:var(--v50);border-radius:10px;padding:12px"><div style="font-family:var(--fd);font-weight:800;font-size:1.5rem;color:var(--v600)">47</div><div style="font-size:0.65rem;color:var(--txtm);font-family:var(--fm)">HANDOFFS HOY</div></div>
+        <div style="text-align:center;background:var(--g100);border-radius:10px;padding:12px"><div style="font-family:var(--fd);font-weight:800;font-size:1.5rem;color:var(--g500)">93%</div><div style="font-size:0.65rem;color:var(--txtm);font-family:var(--fm)">CON CONTEXTO</div></div>
+      </div>
+      <div style="font-size:0.76rem;color:var(--txt3);margin-bottom:8px;font-weight:600">Razones de transferencia:</div>
+      <div class="pbar-wrap"><div class="pbar-head"><span class="pbar-name" style="font-size:0.74rem">Negociación precio</span><span class="pbar-val" style="color:var(--v500)">38%</span></div><div class="pbar-track"><div class="pbar-fill pf-v" style="width:38%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-head"><span class="pbar-name" style="font-size:0.74rem">Demo solicitada</span><span class="pbar-val" style="color:var(--c600)">31%</span></div><div class="pbar-track"><div class="pbar-fill pf-c" style="width:31%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-head"><span class="pbar-name" style="font-size:0.74rem">Consulta técnica</span><span class="pbar-val" style="color:var(--a500)">22%</span></div><div class="pbar-track"><div class="pbar-fill pf-a" style="width:22%"></div></div></div>
+    </div>
+  </div>
+</div><!-- /ejecucion -->
+
+
+<!-- ═══ AUDITORÍA ═══ -->
+<div id="view-auditoria" class="view">
+  <div class="mod-banner mb-audit">
+    <div class="mb-glow"></div>
+    <div class="mod-banner-icon">🔍</div>
+    <div class="mod-banner-text">
+      <div class="mod-banner-title">Frente de Auditoría</div>
+      <div class="mod-banner-sub">Sabemos exactamente dónde se rompe el funnel — conversación por conversación</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid kpi-4" style="margin-bottom:20px">
+    <div class="kpi-card"><div class="kpi-glow gv"></div><div class="kpi-icon ki-v">🔍</div><div class="kpi-label">Auditadas Hoy</div><div class="kpi-val">1,247</div><div class="kpi-trend trend-up">100% cobertura</div></div>
+    <div class="kpi-card"><div class="kpi-glow gg"></div><div class="kpi-icon ki-g">⭐</div><div class="kpi-label">Score Promedio</div><div class="kpi-val">82<sup>/100</sup></div><div class="kpi-trend trend-up">↑ +4pts vs sem</div></div>
+    <div class="kpi-card"><div class="kpi-glow ga"></div><div class="kpi-icon ki-a">⚠️</div><div class="kpi-label">Alertas Activas</div><div class="kpi-val">4</div><div class="kpi-trend trend-dn">2 críticas</div></div>
+    <div class="kpi-card"><div class="kpi-glow gc"></div><div class="kpi-icon ki-c">📉</div><div class="kpi-label">Mayor Drop-off</div><div class="kpi-val">Etapa 2</div><div class="kpi-trend trend-dn">Calificación −22%</div></div>
+  </div>
+
+  <!-- 2.1 Funnel + 2.2 Drop-off -->
+  <div class="g2">
+    <div class="card">
+      <div class="card-accent ca-v"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:16px">📊 Funnel Real Auditado</div>
+      <div class="funnel">
+        <div class="fn-step"><div class="fn-num">1,247</div><div class="fn-bar-wrap"><div class="fn-bar" style="background:linear-gradient(90deg,#6d28d9,#8b5cf6);width:100%"><span class="fn-label">🟣 Conversación Iniciada</span><span class="fn-count">100%</span></div></div><div class="fn-pct">100%</div></div>
+        <div class="fn-step"><div class="fn-num">748</div><div class="fn-bar-wrap"><div class="fn-bar" style="background:linear-gradient(90deg,#0891b2,#22d3ee);width:60%"><span class="fn-label">🔵 Calificada por VALE</span><span class="fn-count">60%</span></div></div><div class="fn-pct">−40%</div></div>
+        <div class="fn-step"><div class="fn-num">374</div><div class="fn-bar-wrap"><div class="fn-bar" style="background:linear-gradient(90deg,#065f46,#10b981);width:30%"><span class="fn-label">🟢 Demo Agendada</span><span class="fn-count">30%</span></div></div><div class="fn-pct">−50%</div></div>
+        <div class="fn-step"><div class="fn-num">187</div><div class="fn-bar-wrap"><div class="fn-bar" style="background:linear-gradient(90deg,#92400e,#f59e0b);width:15%"><span class="fn-label">🟡 Propuesta Enviada</span><span class="fn-count">15%</span></div></div><div class="fn-pct">−50%</div></div>
+        <div class="fn-step"><div class="fn-num">96</div><div class="fn-bar-wrap"><div class="fn-bar" style="background:linear-gradient(90deg,#991b1b,#ef4444);width:7.7%"><span class="fn-label">🔴 Negociación</span><span class="fn-count">7.7%</span></div></div><div class="fn-pct">−49%</div></div>
+        <div class="fn-step"><div class="fn-num">229</div><div class="fn-bar-wrap"><div class="fn-bar" style="background:linear-gradient(90deg,#1e3a5f,#2563eb);width:18.4%"><span class="fn-label">⭐ Cerrada Ganada</span><span class="fn-count">18.4%</span></div></div><div class="fn-pct">FINAL</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent ca-a"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:6px">📉 Drop-off Analysis</div>
+      <div style="font-size:0.74rem;color:var(--txt3);margin-bottom:14px">Donde exactamente abandona el lead</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:var(--r100);border-radius:10px;padding:12px 14px;border:1px solid rgba(239,68,68,0.15)">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:0.8rem;font-weight:700;color:var(--txt1)">⚠ Mayor drop: Calificación</span><span class="bdg bdg-r">−40%</span></div>
+          <div style="font-size:0.72rem;color:var(--txt3)">499 leads no responden cuando el bot pregunta tamaño de operación</div>
+        </div>
+        <div style="background:var(--a100);border-radius:10px;padding:12px 14px;border:1px solid rgba(245,158,11,0.15)">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:0.8rem;font-weight:700;color:var(--txt1)">⚡ Demo → Propuesta</span><span class="bdg bdg-a">−50%</span></div>
+          <div style="font-size:0.72rem;color:var(--txt3)">187 demos no convierten a propuesta — timeframe de seguimiento: 48h</div>
+        </div>
+        <div style="background:var(--v50);border-radius:10px;padding:12px 14px;border:1px solid var(--cb)">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:0.8rem;font-weight:700;color:var(--txt1)">📍 Hora crítica</span><span class="bdg bdg-v">12pm–2pm</span></div>
+          <div style="font-size:0.72rem;color:var(--txt3)">61% de los abandonos ocurren entre 12pm y 2pm — leads sin seguimiento en pausa de almuerzo</div>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <div style="font-size:0.72rem;font-weight:700;color:var(--txtm);margin-bottom:8px;font-family:var(--fm);letter-spacing:1px;text-transform:uppercase">Drop-off por franja horaria</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--fm);font-size:0.68rem;color:var(--txtm);width:45px">8–10am</span><div style="flex:1;height:6px;background:var(--bgs);border-radius:100px;overflow:hidden"><div style="width:18%;height:100%;background:linear-gradient(90deg,var(--r500),#f87171);border-radius:100px"></div></div><span style="font-family:var(--fm);font-size:0.7rem;font-weight:700;color:var(--txt2);width:30px">18%</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--fm);font-size:0.68rem;color:var(--txtm);width:45px">10am–12</span><div style="flex:1;height:6px;background:var(--bgs);border-radius:100px;overflow:hidden"><div style="width:12%;height:100%;background:linear-gradient(90deg,var(--r500),#f87171);border-radius:100px"></div></div><span style="font-family:var(--fm);font-size:0.7rem;font-weight:700;color:var(--txt2);width:30px">12%</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--fm);font-size:0.68rem;color:var(--txtm);width:45px">12–2pm</span><div style="flex:1;height:6px;background:var(--bgs);border-radius:100px;overflow:hidden"><div style="width:61%;height:100%;background:linear-gradient(90deg,#991b1b,var(--r500));border-radius:100px"></div></div><span style="font-family:var(--fm);font-size:0.7rem;font-weight:700;color:var(--r500);width:30px">61%</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-family:var(--fm);font-size:0.68rem;color:var(--txtm);width:45px">2–6pm</span><div style="flex:1;height:6px;background:var(--bgs);border-radius:100px;overflow:hidden"><div style="width:24%;height:100%;background:linear-gradient(90deg,var(--r500),#f87171);border-radius:100px"></div></div><span style="font-family:var(--fm);font-size:0.7rem;font-weight:700;color:var(--txt2);width:30px">24%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.3 Score + 2.4 Alertas -->
+  <div class="g2">
+    <div class="card">
+      <div class="card-accent ca-v"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:14px">⭐ Score de Calidad — Top conversaciones</div>
+      <table class="tbl">
+        <thead><tr><th>Lead</th><th>País</th><th>Fuente</th><th>Score</th><th>Etapa</th></tr></thead>
+        <tbody>
+          <tr><td class="td-name">Ana López</td><td>🇨🇴</td><td><span class="ch-tag ch-meta">Meta</span></td><td><span class="score-ring sr-high">96</span></td><td><span class="bdg bdg-g">Demo</span></td></tr>
+          <tr><td class="td-name">Rodrigo Salas</td><td>🇲🇽</td><td><span class="ch-tag ch-google">G Ads</span></td><td><span class="score-ring sr-high">91</span></td><td><span class="bdg bdg-v">Propuesta</span></td></tr>
+          <tr><td class="td-name">Camila Díaz</td><td>🇵🇪</td><td><span class="ch-tag ch-web">Web</span></td><td><span class="score-ring sr-high">88</span></td><td><span class="bdg bdg-c">Calificada</span></td></tr>
+          <tr><td class="td-name">Jorge Medina</td><td>🇨🇴</td><td><span class="ch-tag ch-google">G Ads</span></td><td><span class="score-ring sr-mid">72</span></td><td><span class="bdg bdg-a">Atascada</span></td></tr>
+          <tr><td class="td-name">Patricia Meza</td><td>🇲🇽</td><td><span class="ch-tag ch-direct">Directo</span></td><td><span class="score-ring sr-low">41</span></td><td><span class="bdg bdg-r">Abandono</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-accent ca-a"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:14px">🚨 Alertas Inteligentes</div>
+      <div class="alert-card alert-high">
+        <div class="alert-icon">🔴</div>
+        <div><div class="alert-title">Lead de alto valor sin respuesta — MX</div><div class="alert-desc">Carlos Rodríguez ($12K) lleva 2h 40min sin avanzar. Score: 88/100</div></div>
+        <div class="alert-time">hace 2h 40m</div>
+      </div>
+      <div class="alert-card alert-high">
+        <div class="alert-icon">⚠️</div>
+        <div><div class="alert-title">Drop-off anormal en Calificación</div><div class="alert-desc">+18% de abandono vs semana anterior en flujo MX. Revisar pregunta 3</div></div>
+        <div class="alert-time">hace 4h</div>
+      </div>
+      <div class="alert-card alert-med">
+        <div class="alert-icon">📊</div>
+        <div><div class="alert-title">Meta Ads — Tasa de calificación baja</div><div class="alert-desc">Campaña "B2B Flota CO" calificando solo 38% vs 60% promedio</div></div>
+        <div class="alert-time">hace 6h</div>
+      </div>
+      <div class="alert-card alert-info">
+        <div class="alert-icon">💡</div>
+        <div><div class="alert-title">5 oportunidades sin seguimiento en SF</div><div class="alert-desc">Demos realizadas esta semana sin avance en pipeline de Salesforce</div></div>
+        <div class="alert-time">hace 1 día</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.5 KPIs vs Meta + 2.6 Performance agentes -->
+  <div class="g2">
+    <div class="card">
+      <div class="card-accent ca-g"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:14px">🎯 KPIs vs Metas del Período</div>
+      <div class="kmt-row"><span class="kmt-sem sem-g"></span><span class="kmt-name">Tasa de calificación</span><div style="text-align:right"><div class="kmt-val" style="color:var(--g500)">60%</div><div class="kmt-meta">Meta: 55% · ✓ Superado</div></div></div>
+      <div class="kmt-row"><span class="kmt-sem sem-g"></span><span class="kmt-name">Demos agendadas/mes</span><div style="text-align:right"><div class="kmt-val" style="color:var(--g500)">374</div><div class="kmt-meta">Meta: 300 · ✓ Superado</div></div></div>
+      <div class="kmt-row"><span class="kmt-sem sem-a"></span><span class="kmt-name">T. promedio en calificación</span><div style="text-align:right"><div class="kmt-val" style="color:var(--a500)">31h</div><div class="kmt-meta">Meta: &lt;24h · ⚠ Revisar</div></div></div>
+      <div class="kmt-row"><span class="kmt-sem sem-g"></span><span class="kmt-name">Tasa de cierre</span><div style="text-align:right"><div class="kmt-val" style="color:var(--g500)">18.4%</div><div class="kmt-meta">Meta: 15% · ✓ Superado</div></div></div>
+      <div class="kmt-row"><span class="kmt-sem sem-g"></span><span class="kmt-name">Score promedio conversaciones</span><div style="text-align:right"><div class="kmt-val" style="color:var(--g500)">82/100</div><div class="kmt-meta">Meta: 75 · ✓ Superado</div></div></div>
+      <div class="kmt-row"><span class="kmt-sem sem-r"></span><span class="kmt-name">Drop-off en Calificación</span><div style="text-align:right"><div class="kmt-val" style="color:var(--r500)">40%</div><div class="kmt-meta">Meta: &lt;35% · ✗ Atención</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent ca-c"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:14px">👤 Performance por Agente Humano</div>
+      <table class="tbl">
+        <thead><tr><th>Rep</th><th>Recibidas</th><th>Demos</th><th>Cierre</th><th>T.Resp</th></tr></thead>
+        <tbody>
+          <tr><td class="td-name">Camilo R. 🇨🇴</td><td class="td-mono">142</td><td class="td-mono td-name">38</td><td class="td-mono" style="color:var(--g500)">22%</td><td class="td-mono">1m24s</td></tr>
+          <tr><td class="td-name">Fernanda M. 🇲🇽</td><td class="td-mono">187</td><td class="td-mono td-name">41</td><td class="td-mono" style="color:var(--g500)">19%</td><td class="td-mono">2m05s</td></tr>
+          <tr><td class="td-name">Rodrigo V. 🇵🇪</td><td class="td-mono">84</td><td class="td-mono">16</td><td class="td-mono" style="color:var(--a500)">14%</td><td class="td-mono">3m41s</td></tr>
+          <tr><td class="td-name">Valentina IA</td><td class="td-mono">834</td><td class="td-mono td-name">174</td><td class="td-mono" style="color:var(--v500)">21%</td><td class="td-mono">18s</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;background:var(--v50);border-radius:10px;padding:12px 14px;border:1px solid var(--cb)">
+        <div style="font-size:0.76rem;font-weight:700;color:var(--v600);margin-bottom:3px">💡 Insight de auditoría</div>
+        <div style="font-size:0.72rem;color:var(--txt3);line-height:1.5">Valentina IA supera a Rodrigo V. en cierre (21% vs 14%). Recomendación: analizar scripts de Valentina para entrenar al equipo PE.</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /auditoria -->
+
+
+<!-- ═══ INTELIGENCIA ═══ -->
+<div id="view-inteligencia" class="view">
+  <div class="mod-banner mb-intel">
+    <div class="mb-glow"></div>
+    <div class="mod-banner-icon">🧠</div>
+    <div class="mod-banner-text">
+      <div class="mod-banner-title">Frente de Inteligencia de Negocios</div>
+      <div class="mod-banner-sub">El sistema predice, recomienda y te dice dónde poner el siguiente peso</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid kpi-4" style="margin-bottom:20px">
+    <div class="kpi-card"><div class="kpi-glow gv"></div><div class="kpi-icon ki-v">📈</div><div class="kpi-label">ROI Google Ads</div><div class="kpi-val">4.8x</div><div class="kpi-trend trend-up">↑ Mayor retorno</div></div>
+    <div class="kpi-card"><div class="kpi-glow gc"></div><div class="kpi-icon ki-c">🔮</div><div class="kpi-label">Leads Predecibles</div><div class="kpi-val">312</div><div class="kpi-trend trend-up">Próximos 30 días</div></div>
+    <div class="kpi-card"><div class="kpi-glow gg"></div><div class="kpi-icon ki-g">💡</div><div class="kpi-label">Insights Activos</div><div class="kpi-val">7</div><div class="kpi-trend trend-nn">Accionables ahora</div></div>
+    <div class="kpi-card"><div class="kpi-glow ga"></div><div class="kpi-icon ki-a">📄</div><div class="kpi-label">Reportes Listos</div><div class="kpi-val">3</div><div class="kpi-trend trend-nn">Para exportar</div></div>
+  </div>
+
+  <!-- 3.1 ROI por Canal -->
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-accent ca-v"></div>
+    <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:16px">💰 ROI Real por Canal — Este Mes</div>
+    <div class="roi-head" style="display:grid;grid-template-columns:120px 1fr 1fr 1fr 1fr;gap:8px">
+      <div>Canal</div><div>Inversión</div><div>Leads</div><div>Deals</div><div>ROI</div>
+    </div>
+    <div class="roi-row roi-best"><div style="display:flex;align-items:center;gap:6px"><span class="ch-tag ch-google">G Ads</span></div><div style="font-family:var(--fm);font-size:0.78rem">$8,960</div><div style="font-family:var(--fd);font-weight:700">499</div><div style="font-family:var(--fd);font-weight:700;color:var(--g500)">97</div><div style="font-family:var(--fd);font-weight:800;color:var(--g500)">4.8x ⭐</div></div>
+    <div class="roi-row"><div style="display:flex;align-items:center;gap:6px"><span class="ch-tag ch-meta">Meta</span></div><div style="font-family:var(--fm);font-size:0.78rem">$7,176</div><div style="font-family:var(--fd);font-weight:700">299</div><div style="font-family:var(--fd);font-weight:700;color:var(--a500)">52</div><div style="font-family:var(--fd);font-weight:800;color:var(--a500)">3.1x</div></div>
+    <div class="roi-row"><div style="display:flex;align-items:center;gap:6px"><span class="ch-tag ch-web">Web Org.</span></div><div style="font-family:var(--fm);font-size:0.78rem">$0</div><div style="font-family:var(--fd);font-weight:700">187</div><div style="font-family:var(--fd);font-weight:700;color:var(--g500)">44</div><div style="font-family:var(--fd);font-weight:800;color:var(--g500)">∞</div></div>
+    <div class="roi-row"><div style="display:flex;align-items:center;gap:6px"><span class="ch-tag ch-direct">Directo</span></div><div style="font-family:var(--fm);font-size:0.78rem">$0</div><div style="font-family:var(--fd);font-weight:700">125</div><div style="font-family:var(--fd);font-weight:700;color:var(--g500)">36</div><div style="font-family:var(--fd);font-weight:800;color:var(--g500)">∞</div></div>
+    <div style="margin-top:12px;background:var(--g100);border-radius:10px;padding:11px 14px;border:1px solid rgba(16,185,129,0.15)">
+      <div style="font-size:0.78rem;font-weight:700;color:#065f46">💡 Recomendación del sistema: Mover 30% del presupuesto Meta → Google Ads CO proyecta +68 leads adicionales/mes</div>
+    </div>
+  </div>
+
+  <!-- 3.2 Predicción + 3.3 Opt. Presupuesto -->
+  <div class="g2">
+    <div class="card">
+      <div class="card-accent ca-v"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:6px">🔮 Predicción de Cierre por Lead</div>
+      <div style="font-size:0.74rem;color:var(--txt3);margin-bottom:14px">Probabilidad calculada por el sistema IA</div>
+      <div class="pred-lead">
+        <div class="pred-avatar" style="background:var(--g100);color:#065f46">AL</div>
+        <div style="flex:1">
+          <div style="font-size:0.82rem;font-weight:700;color:var(--txt1);margin-bottom:2px">Ana López — 🇨🇴</div>
+          <div style="font-size:0.7rem;color:var(--txtm);margin-bottom:5px">Meta · Demo completada · $7.2K</div>
+          <div class="pred-prob-bar"><div class="pred-prob-fill prob-high" style="width:87%"></div></div>
+        </div>
+        <div style="font-family:var(--fd);font-weight:800;font-size:1rem;color:var(--g500)">87%</div>
+      </div>
+      <div class="pred-lead">
+        <div class="pred-avatar" style="background:var(--v100);color:var(--v600)">CR</div>
+        <div style="flex:1">
+          <div style="font-size:0.82rem;font-weight:700;color:var(--txt1);margin-bottom:2px">Carlos Rodríguez — 🇲🇽</div>
+          <div style="font-size:0.7rem;color:var(--txtm);margin-bottom:5px">G Ads · Calificando · $12K</div>
+          <div class="pred-prob-bar"><div class="pred-prob-fill prob-high" style="width:71%"></div></div>
+        </div>
+        <div style="font-family:var(--fd);font-weight:800;font-size:1rem;color:var(--g500)">71%</div>
+      </div>
+      <div class="pred-lead">
+        <div class="pred-avatar" style="background:var(--a100);color:#92400e">MP</div>
+        <div style="flex:1">
+          <div style="font-size:0.82rem;font-weight:700;color:var(--txt1);margin-bottom:2px">Miguel Paredes — 🇵🇪</div>
+          <div style="font-size:0.7rem;color:var(--txtm);margin-bottom:5px">Web · Propuesta enviada · $8.4K</div>
+          <div class="pred-prob-bar"><div class="pred-prob-fill prob-mid" style="width:54%"></div></div>
+        </div>
+        <div style="font-family:var(--fd);font-weight:800;font-size:1rem;color:var(--a500)">54%</div>
+      </div>
+      <div class="pred-lead">
+        <div class="pred-avatar" style="background:var(--r100);color:#991b1b">JM</div>
+        <div style="flex:1">
+          <div style="font-size:0.82rem;font-weight:700;color:var(--txt1);margin-bottom:2px">Jorge Medina — 🇨🇴</div>
+          <div style="font-size:0.7rem;color:var(--txtm);margin-bottom:5px">G Ads · Atascado 2h · $5.1K</div>
+          <div class="pred-prob-bar"><div class="pred-prob-fill prob-low" style="width:22%"></div></div>
+        </div>
+        <div style="font-family:var(--fd);font-weight:800;font-size:1rem;color:var(--r500)">22%</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent ca-a"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:14px">🧩 Insights Automáticos</div>
+      <div class="insight">
+        <div class="insight-icon">📅</div>
+        <div class="insight-text">Los leads de <strong>Colombia</strong> convierten <strong>2.3x más</strong> los martes entre <strong>10am–12pm</strong>. Activar secuencia de seguimiento automático en esa franja.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon">🇲🇽</div>
+        <div class="insight-text">Leads de <strong>México vía Google Ads</strong> tienen <strong>ticket promedio 38% mayor</strong> que Meta. Escalar inversión en G Ads MX recomendado.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon">💬</div>
+        <div class="insight-text">Las palabras <strong>"escalabilidad", "integración" y "automatización"</strong> en primeros mensajes correlacionan <strong>+34% tasa de cierre</strong> vs promedio.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon">⏱️</div>
+        <div class="insight-text">Leads que reciben primera respuesta en <strong>menos de 20 segundos</strong> tienen <strong>2.8x más probabilidad</strong> de llegar a demo. VALE promedia <strong>18s</strong>.</div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon">📊</div>
+        <div class="insight-text">La <strong>objeción más frecuente</strong> en MX es "precio" (41%), en CO es "tiempo de implementación" (38%), en PE es "integración con sistemas" (52%).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.4 Heatmap + 3.5 Benchmark Países -->
+  <div class="g12">
+    <div class="card">
+      <div class="card-accent ca-c"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:14px">🌡️ Heatmap de Conversión — Por Día y Hora</div>
+      <div class="heatmap">
+        <div class="hm-label"></div>
+        <div class="hm-day">Lun</div><div class="hm-day">Mar</div><div class="hm-day">Mié</div><div class="hm-day">Jue</div><div class="hm-day">Vie</div><div class="hm-day">Sáb</div><div class="hm-day">Dom</div>
+        <div class="hm-label">7–9h</div>
+        <div class="hm-cell hm-2">12</div><div class="hm-cell hm-3">18</div><div class="hm-cell hm-2">14</div><div class="hm-cell hm-3">16</div><div class="hm-cell hm-2">11</div><div class="hm-cell hm-1">4</div><div class="hm-cell hm-0"></div>
+        <div class="hm-label">9–11h</div>
+        <div class="hm-cell hm-4">32</div><div class="hm-cell hm-5">48</div><div class="hm-cell hm-4">38</div><div class="hm-cell hm-4">36</div><div class="hm-cell hm-3">28</div><div class="hm-cell hm-1">6</div><div class="hm-cell hm-0"></div>
+        <div class="hm-label">11–1h</div>
+        <div class="hm-cell hm-3">24</div><div class="hm-cell hm-4">34</div><div class="hm-cell hm-4">30</div><div class="hm-cell hm-3">22</div><div class="hm-cell hm-3">20</div><div class="hm-cell hm-1">5</div><div class="hm-cell hm-0"></div>
+        <div class="hm-label">1–3pm</div>
+        <div class="hm-cell hm-1">8</div><div class="hm-cell hm-2">12</div><div class="hm-cell hm-1">9</div><div class="hm-cell hm-2">14</div><div class="hm-cell hm-1">7</div><div class="hm-cell hm-0"></div><div class="hm-cell hm-0"></div>
+        <div class="hm-label">3–5pm</div>
+        <div class="hm-cell hm-3">22</div><div class="hm-cell hm-3">26</div><div class="hm-cell hm-2">18</div><div class="hm-cell hm-3">24</div><div class="hm-cell hm-2">16</div><div class="hm-cell hm-1">4</div><div class="hm-cell hm-0"></div>
+        <div class="hm-label">5–7pm</div>
+        <div class="hm-cell hm-2">14</div><div class="hm-cell hm-2">16</div><div class="hm-cell hm-1">10</div><div class="hm-cell hm-2">13</div><div class="hm-cell hm-2">12</div><div class="hm-cell hm-0"></div><div class="hm-cell hm-0"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:12px;font-size:0.66rem;color:var(--txtm);font-family:var(--fm)">
+        <span>Menor</span>
+        <div style="display:flex;gap:3px">
+          <div style="width:14px;height:10px;background:var(--bgss);border-radius:3px"></div>
+          <div style="width:14px;height:10px;background:rgba(124,58,237,0.2);border-radius:3px"></div>
+          <div style="width:14px;height:10px;background:rgba(124,58,237,0.4);border-radius:3px"></div>
+          <div style="width:14px;height:10px;background:rgba(124,58,237,0.65);border-radius:3px"></div>
+          <div style="width:14px;height:10px;background:rgba(124,58,237,0.9);border-radius:3px"></div>
+        </div>
+        <span>Mayor conversión</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-accent ca-g"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:14px">🌎 Benchmark por País</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="country-card cc-top">
+          <span class="cc-flag">🇨🇴</span>
+          <div class="cc-name">Colombia — Líder</div>
+          <div class="cc-kpi" style="color:var(--v600)">22%</div>
+          <div class="cc-klabel">Tasa de cierre</div>
+          <div style="margin-top:8px;display:flex;justify-content:center;gap:8px">
+            <span class="bdg bdg-g">↑ Mejor</span>
+            <span class="bdg bdg-v">487 leads</span>
+          </div>
+        </div>
+        <div class="country-card">
+          <span class="cc-flag">🇲🇽</span>
+          <div class="cc-name">México — Volumen</div>
+          <div class="cc-kpi" style="color:var(--c600)">19%</div>
+          <div class="cc-klabel">Tasa de cierre</div>
+          <div style="margin-top:8px;display:flex;justify-content:center;gap:8px">
+            <span class="bdg bdg-c">↑ Mayor vol.</span>
+            <span class="bdg bdg-v">512 leads</span>
+          </div>
+        </div>
+        <div class="country-card">
+          <span class="cc-flag">🇵🇪</span>
+          <div class="cc-name">Perú — Crecimiento</div>
+          <div class="cc-kpi" style="color:var(--a500)">14%</div>
+          <div class="cc-klabel">Tasa de cierre</div>
+          <div style="margin-top:8px;display:flex;justify-content:center;gap:8px">
+            <span class="bdg bdg-a">⚠ Optimizar</span>
+            <span class="bdg bdg-txt">248 leads</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 3.5b Analítica Predictiva de Campañas -->
+  <div class="card" style="margin-bottom:18px;border:2px solid rgba(124,58,237,0.18);background:linear-gradient(160deg,#f5f0ff 0%,#fafaff 60%)">
+    <div class="card-accent" style="background:linear-gradient(90deg,#6d28d9,#06b6d4,#f59e0b)"></div>
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+      <div>
+        <div style="font-family:var(--fd);font-weight:800;font-size:1rem;color:var(--txt1);margin-bottom:4px">🔮 Analítica Predictiva de Campañas</div>
+        <div style="font-size:0.76rem;color:var(--txt3)">El sistema cruza el historial de tus campañas para predecir comportamiento del lead y optimizar presupuesto</div>
+      </div>
+      <span class="bdg" style="background:linear-gradient(135deg,var(--v600),var(--c500));color:#fff;font-size:0.65rem;padding:5px 12px">IA ACTIVA</span>
+    </div>
+
+    <div class="g3" style="margin-bottom:18px">
+      <!-- Predicción próximos 30 días -->
+      <div style="background:rgba(255,255,255,0.8);border:1px solid var(--cb);border-radius:14px;padding:18px;text-align:center">
+        <div style="font-size:1.4rem;margin-bottom:6px">📅</div>
+        <div style="font-family:var(--fd);font-weight:800;font-size:1.8rem;color:var(--v600);line-height:1">312</div>
+        <div style="font-size:0.7rem;color:var(--txtm);font-family:var(--fm);margin-top:3px;margin-bottom:8px">LEADS PREDICHOS / 30 DÍAS</div>
+        <div style="height:5px;background:var(--bgss);border-radius:100px;overflow:hidden"><div style="width:78%;height:100%;background:linear-gradient(90deg,var(--v600),var(--v300));border-radius:100px"></div></div>
+        <div style="font-size:0.68rem;color:var(--txt3);margin-top:5px">Confianza: 78%</div>
+      </div>
+      <!-- Churn risk -->
+      <div style="background:rgba(255,255,255,0.8);border:1px solid rgba(245,158,11,0.2);border-radius:14px;padding:18px;text-align:center">
+        <div style="font-size:1.4rem;margin-bottom:6px">⚠️</div>
+        <div style="font-family:var(--fd);font-weight:800;font-size:1.8rem;color:var(--a500);line-height:1">41</div>
+        <div style="font-size:0.7rem;color:var(--txtm);font-family:var(--fm);margin-top:3px;margin-bottom:8px">LEADS EN RIESGO DE FUGA</div>
+        <div style="height:5px;background:var(--bgss);border-radius:100px;overflow:hidden"><div style="width:33%;height:100%;background:linear-gradient(90deg,var(--a500),var(--a400));border-radius:100px"></div></div>
+        <div style="font-size:0.68rem;color:var(--txt3);margin-top:5px">Sin actividad +72h</div>
+      </div>
+      <!-- Presupuesto óptimo -->
+      <div style="background:rgba(255,255,255,0.8);border:1px solid rgba(16,185,129,0.2);border-radius:14px;padding:18px;text-align:center">
+        <div style="font-size:1.4rem;margin-bottom:6px">💡</div>
+        <div style="font-family:var(--fd);font-weight:800;font-size:1.8rem;color:var(--g500);line-height:1">+68</div>
+        <div style="font-size:0.7rem;color:var(--txtm);font-family:var(--fm);margin-top:3px;margin-bottom:8px">LEADS ADICIONALES POSIBLES</div>
+        <div style="height:5px;background:var(--bgss);border-radius:100px;overflow:hidden"><div style="width:90%;height:100%;background:linear-gradient(90deg,var(--g500),#34d399);border-radius:100px"></div></div>
+        <div style="font-size:0.68rem;color:var(--txt3);margin-top:5px">Redistribuyendo presupuesto</div>
+      </div>
+    </div>
+
+    <!-- Curva de predicción visual (SVG sparkline) -->
+    <div style="background:rgba(255,255,255,0.7);border:1px solid var(--cb);border-radius:14px;padding:18px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--txt1)">📈 Proyección de Leads — Histórico + Predicción</div>
+        <div style="display:flex;gap:12px;font-size:0.7rem;font-family:var(--fm)">
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:3px;background:var(--v500);display:inline-block;border-radius:2px"></span>Real</span>
+          <span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:3px;background:var(--c400);display:inline-block;border-radius:2px;border:1px dashed var(--c500)"></span>Predicción</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 600 120" style="width:100%;height:90px">
+        <defs>
+          <linearGradient id="pgReal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity="0.15"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/></linearGradient>
+          <linearGradient id="pgPred" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#06b6d4" stop-opacity="0.12"/><stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/></linearGradient>
+        </defs>
+        <!-- grid lines -->
+        <line x1="0" y1="20" x2="600" y2="20" stroke="#ede9fe" stroke-width="1"/>
+        <line x1="0" y1="55" x2="600" y2="55" stroke="#ede9fe" stroke-width="1"/>
+        <line x1="0" y1="90" x2="600" y2="90" stroke="#ede9fe" stroke-width="1"/>
+        <!-- Real area -->
+        <polygon points="0,90 60,78 120,65 180,58 240,48 300,52 360,40 420,35 420,90" fill="url(#pgReal)"/>
+        <!-- Real line -->
+        <polyline points="0,90 60,78 120,65 180,58 240,48 300,52 360,40 420,35" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- dots real -->
+        <circle cx="0" cy="90" r="3.5" fill="#7c3aed"/><circle cx="60" cy="78" r="3.5" fill="#7c3aed"/>
+        <circle cx="120" cy="65" r="3.5" fill="#7c3aed"/><circle cx="180" cy="58" r="3.5" fill="#7c3aed"/>
+        <circle cx="240" cy="48" r="3.5" fill="#7c3aed"/><circle cx="300" cy="52" r="3.5" fill="#7c3aed"/>
+        <circle cx="360" cy="40" r="3.5" fill="#7c3aed"/><circle cx="420" cy="35" r="4.5" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+        <!-- divider now -->
+        <line x1="420" y1="10" x2="420" y2="95" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="424" y="18" font-size="7" fill="#7c6e9b" font-family="DM Mono">HOY</text>
+        <!-- Predicted area -->
+        <polygon points="420,35 480,28 540,22 600,18 600,90 420,90" fill="url(#pgPred)"/>
+        <!-- Predicted line dashed -->
+        <polyline points="420,35 480,28 540,22 600,18" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+        <!-- dots predicted -->
+        <circle cx="480" cy="28" r="3.5" fill="#06b6d4"/><circle cx="540" cy="22" r="3.5" fill="#06b6d4"/>
+        <circle cx="600" cy="18" r="3.5" fill="#06b6d4"/>
+        <!-- X labels -->
+        <text x="0" y="108" font-size="7" fill="#a89bc4" font-family="DM Mono" text-anchor="middle">Sep</text>
+        <text x="60" y="108" font-size="7" fill="#a89bc4" font-family="DM Mono" text-anchor="middle">Oct</text>
+        <text x="120" y="108" font-size="7" fill="#a89bc4" font-family="DM Mono" text-anchor="middle">Nov</text>
+        <text x="180" y="108" font-size="7" fill="#a89bc4" font-family="DM Mono" text-anchor="middle">Dic</text>
+        <text x="240" y="108" font-size="7" fill="#a89bc4" font-family="DM Mono" text-anchor="middle">Ene</text>
+        <text x="300" y="108" font-size="7" fill="#a89bc4" font-family="DM Mono" text-anchor="middle">Feb</text>
+        <text x="360" y="108" font-size="7" fill="#a89bc4" font-family="DM Mono" text-anchor="middle">Mar1</text>
+        <text x="420" y="108" font-size="7" fill="#7c3aed" font-family="DM Mono" text-anchor="middle" font-weight="700">Hoy</text>
+        <text x="480" y="108" font-size="7" fill="#06b6d4" font-family="DM Mono" text-anchor="middle">Abr</text>
+        <text x="540" y="108" font-size="7" fill="#06b6d4" font-family="DM Mono" text-anchor="middle">May</text>
+        <text x="600" y="108" font-size="7" fill="#06b6d4" font-family="DM Mono" text-anchor="middle">Jun</text>
+      </svg>
+    </div>
+
+    <!-- Predicciones por comportamiento de canal -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div>
+        <div style="font-size:0.76rem;font-weight:700;color:var(--txt2);margin-bottom:10px;font-family:var(--fm);letter-spacing:0.8px;text-transform:uppercase">Comportamiento Predicho por Canal</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="ch-tag ch-google" style="width:70px;justify-content:center">G Ads</span>
+            <div style="flex:1;height:6px;background:var(--bgss);border-radius:100px;overflow:hidden"><div style="width:82%;height:100%;background:linear-gradient(90deg,var(--v600),var(--v300));border-radius:100px"></div></div>
+            <span style="font-family:var(--fm);font-size:0.72rem;font-weight:700;color:var(--v600);width:30px">↑ 82</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="ch-tag ch-meta" style="width:70px;justify-content:center">Meta</span>
+            <div style="flex:1;height:6px;background:var(--bgss);border-radius:100px;overflow:hidden"><div style="width:54%;height:100%;background:linear-gradient(90deg,#1877f2,#60a5fa);border-radius:100px"></div></div>
+            <span style="font-family:var(--fm);font-size:0.72rem;font-weight:700;color:#1877f2;width:30px">→ 54</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="ch-tag ch-web" style="width:70px;justify-content:center">Web</span>
+            <div style="flex:1;height:6px;background:var(--bgss);border-radius:100px;overflow:hidden"><div style="width:68%;height:100%;background:linear-gradient(90deg,var(--g500),#34d399);border-radius:100px"></div></div>
+            <span style="font-family:var(--fm);font-size:0.72rem;font-weight:700;color:var(--g500);width:30px">↑ 68</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="ch-tag ch-direct" style="width:70px;justify-content:center">Directo</span>
+            <div style="flex:1;height:6px;background:var(--bgss);border-radius:100px;overflow:hidden"><div style="width:40%;height:100%;background:linear-gradient(90deg,var(--txtm),var(--txt3));border-radius:100px"></div></div>
+            <span style="font-family:var(--fm);font-size:0.72rem;font-weight:700;color:var(--txt3);width:30px">→ 40</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.76rem;font-weight:700;color:var(--txt2);margin-bottom:10px;font-family:var(--fm);letter-spacing:0.8px;text-transform:uppercase">Recomendación de Presupuesto</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="background:var(--g100);border:1px solid rgba(16,185,129,0.2);border-radius:10px;padding:10px 13px">
+            <div style="font-size:0.76rem;font-weight:700;color:#065f46;margin-bottom:2px">✅ Aumentar</div>
+            <div style="font-size:0.72rem;color:#047857">Google Ads CO · +30% → proyecta 68 leads más</div>
+          </div>
+          <div style="background:var(--a100);border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:10px 13px">
+            <div style="font-size:0.76rem;font-weight:700;color:#92400e;margin-bottom:2px">⚠️ Optimizar</div>
+            <div style="font-size:0.72rem;color:#78350f">Meta MX · Segmentación ineficiente · Revisar audiencia</div>
+          </div>
+          <div style="background:var(--r100);border:1px solid rgba(239,68,68,0.15);border-radius:10px;padding:10px 13px">
+            <div style="font-size:0.76rem;font-weight:700;color:#991b1b;margin-bottom:2px">🔻 Reducir</div>
+            <div style="font-size:0.72rem;color:#7f1d1d">Meta PE · CPL alto · Redirigir a Google Ads</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.6 Reportes -->
+  <div class="card">
+    <div class="card-accent ca-a"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1)">📋 Reportes Automáticos</div>
+      <span class="bdg bdg-g">3 listos para exportar</span>
+    </div>
+    <div class="g3">
+      <div class="report-card">
+        <div class="report-icon">📊</div>
+        <div style="flex:1"><div class="report-name">Reporte Ejecutivo Semanal</div><div class="report-meta">Generado hoy, Mar 3 · PDF · 14 páginas</div></div>
+        <div class="report-status"><button class="fab-action fa-primary" style="padding:7px 14px;font-size:0.72rem;animation:none">↓ PDF</button></div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon">📈</div>
+        <div style="flex:1"><div class="report-name">Performance Mensual LATAM</div><div class="report-meta">Febrero 2026 · Excel · 8 hojas</div></div>
+        <div class="report-status"><button class="fab-action fa-secondary" style="padding:7px 14px;font-size:0.72rem">↓ XLS</button></div>
+      </div>
+      <div class="report-card">
+        <div class="report-icon">🎯</div>
+        <div style="flex:1"><div class="report-name">Análisis ROI por Canal</div><div class="report-meta">Q1 2026 · PDF · Para CMO</div></div>
+        <div class="report-status"><button class="fab-action fa-cyan" style="padding:7px 14px;font-size:0.72rem;animation:none">↓ PDF</button></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /inteligencia -->
+
+
+<!-- ═══ CONFIG ═══ -->
+<div id="view-config" class="view">
+  <div class="sec-head">
+    <div class="sec-label">Configuración</div>
+    <div class="sec-title">Ajustes del Módulo</div>
+    <div class="sec-sub">Personaliza el Marketing Hub para tu cliente.</div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-accent ca-v"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:16px">🏢 Cliente</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div><label style="font-size:0.72rem;font-weight:700;color:var(--txtm);font-family:var(--fm);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:5px">Nombre de la empresa</label><input id="cfgClient" type="text" value="Empresa Demo B2B" style="width:100%;padding:10px 14px;border:1.5px solid var(--cb);border-radius:10px;font-size:0.9rem;font-family:var(--fb);color:var(--txt1);background:var(--bgs);outline:none;"></div>
+        <div><label style="font-size:0.72rem;font-weight:700;color:var(--txtm);font-family:var(--fm);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:5px">Países activos</label><input type="text" value="🇨🇴 Colombia · 🇲🇽 México · 🇵🇪 Perú" style="width:100%;padding:10px 14px;border:1.5px solid var(--cb);border-radius:10px;font-size:0.9rem;font-family:var(--fb);color:var(--txt1);background:var(--bgs);outline:none;"></div>
+        <button onclick="applyConfig()" class="fab-action fa-primary" style="animation:none;align-self:flex-start">Aplicar cambios</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-c"></div>
+      <div style="font-family:var(--fd);font-weight:800;font-size:0.95rem;color:var(--txt1);margin-bottom:16px">🔌 Integraciones</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--g100);border-radius:10px;border:1px solid rgba(16,185,129,0.2)"><span style="font-size:1rem">🔗</span><span style="font-size:0.82rem;font-weight:700;color:var(--txt1);flex:1">Salesforce CRM</span><span class="bdg bdg-g">Conectado</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--g100);border-radius:10px;border:1px solid rgba(16,185,129,0.2)"><span style="font-size:1rem">💬</span><span style="font-size:0.82rem;font-weight:700;color:var(--txt1);flex:1">WhatsApp Business API</span><span class="bdg bdg-g">Activo</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--g100);border-radius:10px;border:1px solid rgba(16,185,129,0.2)"><span style="font-size:1rem">📊</span><span style="font-size:0.82rem;font-weight:700;color:var(--txt1);flex:1">Google Ads (UTM)</span><span class="bdg bdg-g">Rastreando</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--g100);border-radius:10px;border:1px solid rgba(16,185,129,0.2)"><span style="font-size:1rem">📘</span><span style="font-size:0.82rem;font-weight:700;color:var(--txt1);flex:1">Meta Ads</span><span class="bdg bdg-g">Rastreando</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bgss);border-radius:10px;border:1px solid var(--cb)"><span style="font-size:1rem">🔧</span><span style="font-size:0.82rem;font-weight:700;color:var(--txt1);flex:1">HubSpot</span><span class="bdg bdg-txt">Disponible</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /config -->
+
+  </div><!-- /content -->
+</main>
+</div><!-- /shell -->
+
+
+<!-- ═══ FLOATING BUTTONS ═══ -->
+<div class="fab-zone" id="fabZone">
+  <button class="fab-chat" onclick="toggleChat()" id="fabBtn" title="Habla con VALE">
+    💬
+    <span class="fab-notif" id="chatNotif">1</span>
+  </button>
+</div>
+
+<!-- ═══ CHAT PANEL ═══ -->
+<div class="chat-overlay" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div>
+      <div class="chat-hname">VALE</div>
+      <div class="chat-hstatus">Agente IA · Conocimiento 360° del negocio</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg msg-bot">
+      <div class="msg-bot-name">VALE · Agente IA</div>
+      <div class="msg-bubble">¡Hola! Soy VALE 👋 Tengo conocimiento completo del ecosistema VintizAI, métricas del dashboard, y puedo responder cualquier pregunta sobre el negocio, los frentes de ejecución, auditoría e inteligencia.<br><br>¿En qué te ayudo?</div>
+    </div>
+  </div>
+  <div class="chat-chips" id="chatChips">
+    <div class="chip" onclick="sendChip(this)">¿Qué hace VALE?</div>
+    <div class="chip" onclick="sendChip(this)">Integración Salesforce</div>
+    <div class="chip" onclick="sendChip(this)">¿Cuánto cuesta?</div>
+    <div class="chip" onclick="sendChip(this)">ROI del mes</div>
+    <div class="chip" onclick="sendChip(this)">Alertas activas</div>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" placeholder="Pregunta lo que necesites…" onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="chat-send" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+
+<script>
+// ══════════════════════════════════════════════════
+// CORE NAV
+// ══════════════════════════════════════════════════
+const PAGE_TITLES = {
+  overview:'Resumen Ejecutivo',
+  ejecucion:'Frente de Ejecución',
+  auditoria:'Frente de Auditoría',
+  inteligencia:'Inteligencia de Negocios',
+  config:'Configuración'
+};
+const PAGE_PATHS = {
+  overview:'VALE · Marketing Hub · Overview',
+  ejecucion:'VALE · Marketing Hub · Ejecución',
+  auditoria:'VALE · Marketing Hub · Auditoría',
+  inteligencia:'VALE · Marketing Hub · BI',
+  config:'VALE · Marketing Hub · Config'
+};
+const FAB_SETS = {
+  overview:[],
+  ejecucion:[
+    {cls:'fa-primary',label:'+ Nueva Conversación',action:()=>valAlert('Flujo iniciado en WhatsApp ✓')},
+    {cls:'fa-secondary',label:'↗ Ver en Salesforce',action:()=>valAlert('Abriendo Salesforce...')}
+  ],
+  auditoria:[
+    {cls:'fa-amber',label:'↓ Exportar Reporte',action:()=>valAlert('Generando PDF de auditoría...')},
+    {cls:'fa-secondary',label:'⚠ Ver Todas las Alertas',action:()=>valAlert('4 alertas activas mostradas')}
+  ],
+  inteligencia:[
+    {cls:'fa-amber',label:'↓ Generar Reporte',action:()=>valAlert('Reporte ejecutivo generado ✓')},
+    {cls:'fa-cyan',label:'📤 Exportar a PDF',action:()=>valAlert('Exportando inteligencia a PDF...')}
+  ],
+  config:[]
+};
+
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>{if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active');});
+  document.getElementById('pageTitle').textContent=PAGE_TITLES[id]||id;
+  document.getElementById('pagePath').textContent=PAGE_PATHS[id]||'VALE · Marketing Hub';
+  buildFabs(id);
+}
+
+function buildFabs(id){
+  const zone=document.getElementById('fabZone');
+  // Remove old action fabs
+  zone.querySelectorAll('.fab-action').forEach(b=>b.remove());
+  const btns=(FAB_SETS[id]||[]);
+  btns.slice().reverse().forEach(def=>{
+    const b=document.createElement('button');
+    b.className='fab-action '+def.cls;
+    b.textContent=def.label;
+    b.onclick=def.action;
+    zone.insertBefore(b,zone.firstChild);
+  });
+}
+
+function valAlert(msg){
+  const t=document.createElement('div');
+  t.style.cssText='position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(10px);background:#1a0a3e;color:#fff;padding:11px 22px;border-radius:14px;font-size:0.82rem;font-weight:700;font-family:DM Sans,sans-serif;z-index:600;opacity:0;transition:all .3s;box-shadow:0 8px 30px rgba(0,0,0,0.3);pointer-events:none;';
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>{t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';},10);
+  setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),300);},2800);
+}
+
+// ── CONFIG ──
+function applyConfig(){
+  const n=document.getElementById('cfgClient').value.trim();
+  if(n){document.getElementById('clientName').textContent=n;}
+  valAlert('Configuración aplicada ✓');
+}
+
+// ── CLOCK ──
+function updateClock(){
+  const n=new Date();
+  document.getElementById('clockEl').textContent=n.toTimeString().slice(0,8);
+}
+updateClock();setInterval(updateClock,1000);
+
+
+// ══════════════════════════════════════════════════
+// CHAT — KNOWLEDGE BASE 360°
+// ══════════════════════════════════════════════════
+const KB = [
+  // IDENTIDAD
+  {
+    keys:['qué es vale','que es vale','qué hace vale','que hace vale','vale ai','vale agente','vale ecosystem','ecosistema vale','vintizai','vintiz'],
+    resp:`**VALE** es el ecosistema de Agentes de IA de VintizAI 🚀
+
+Opera en **3 frentes simultáneos:**
+
+**⚡ Ejecución** — Agentes IA que atienden, califican y enrutan leads por WhatsApp, voz y redes 24/7
+
+**🔍 Auditoría** — Supervisión automática del 100% de conversaciones. Sabemos exactamente en qué etapa del funnel se queda cada lead
+
+**🧠 Inteligencia** — Analítica predictiva que cruza campañas, predice cierres y recomienda dónde invertir el presupuesto
+
+No somos un chatbot. Somos un **ecosistema de conversión B2B.**`
+  },
+  {
+    keys:['valentina','agente ia','agentes de voz','empleados ia','6 agentes','quién atiende','quien atiende'],
+    resp:`VALE cuenta con **6 empleados IA especializados:**
+
+🎯 **Valentina** — Cierra ventas y califica leads por WhatsApp y voz. Detecta intención de compra y adapta el discurso
+
+📞 **Victoria** — Agente de voz outbound. Llama a prospectos, confirma demos y hace seguimiento comercial
+
+🔧 **Camilo** — Soporte técnico multicanal. Resuelve PQRs y transfiere a humano con contexto completo
+
+💳 **Carla** — Gestión de cobranza con empatía. Negocia pagos y actualiza CRM automáticamente
+
+📅 **Andrés** — Agendamiento y coordinación. Confirma citas y sincroniza calendarios
+
+📊 **Carlos** — Análisis y reportes en tiempo real. Responde consultas de datos del negocio
+
+Cada agente se entrena con el contexto específico de tu empresa.`
+  },
+  // INTEGRACIONES
+  {
+    keys:['salesforce','crm','integración salesforce','integracion salesforce','sync','sincronización'],
+    resp:`**Integración con Salesforce — 100% nativa** 🔗
+
+✅ Cada conversación de WhatsApp crea automáticamente una oportunidad en SF
+✅ Campos mapeados: fuente UTM, país, rep asignado, etapa del funnel, valor estimado
+✅ Sincronización en tiempo real (cada 10–15 segundos)
+✅ El agente IA lee el historial de SF antes de atender — sin repetir preguntas
+✅ Compatible con protocolos de IT de seguridad corporativa
+✅ También integramos: HubSpot, Zapier, Make, n8n, Zendesk, Shopify, Google Sheets
+
+**Uptime de sync este período: 100%**
+Última sincronización: hace menos de 30 segundos.`
+  },
+  {
+    keys:['whatsapp','atribución','utm','fuente','origen lead','de dónde vienen','de donde vienen','google ads','meta ads','campaña'],
+    resp:`**Atribución multi-fuente completa** 📡
+
+El agente VALE captura la **etiqueta UTM** de cada lead antes de la primera respuesta:
+
+📌 **Fuentes rastreadas:**
+- Google Ads (UTM_source=google)
+- Meta Ads (UTM_source=facebook/instagram)
+- Web orgánica (UTM_medium=organic)
+- Número directo (sin UTM = directo)
+- Referidos (UTM_source=referral)
+
+**Métricas de hoy:**
+- Google Ads: 499 leads (40%) · CPL $18 · ROI 4.8x ⭐
+- Meta Ads: 299 leads (24%) · CPL $24 · ROI 3.1x
+- Web Orgánica: 187 leads (15%) · CPL $0 · ROI ∞
+- Directo: 125 leads (10%) · CPL $0 · ROI ∞
+
+El sistema sabe de qué campaña específica viene cada lead y lo registra en Salesforce automáticamente.`
+  },
+  // ENRUTAMIENTO
+  {
+    keys:['enrutamiento','asignación','vendedor','rep','país','colombia','mexico','perú','latam','quien atiende en'],
+    resp:`**Enrutamiento inteligente por país y vendedor** 🌎
+
+El flujo funciona así:
+1. Lead escribe al WhatsApp
+2. VALE detecta país (IP, prefijo, pregunta inicial)
+3. Asigna al rep correcto **en segundos**
+4. Inicia secuencia personalizada para ese mercado
+
+**Reps activos hoy:**
+- 🇨🇴 Camilo R. — 9 conversaciones activas · Cierre 22% · Resp 1m24s
+- 🇲🇽 Fernanda M. — 11 activas · Cierre 19% · Resp 2m05s
+- 🇵🇪 Rodrigo V. — 4 activas · Cierre 14% · Resp 3m41s
+- 🤖 Valentina IA — 834 atendidas · Cierre 21% · Resp 18s
+
+El sistema alerta si un rep supera su carga óptima de conversaciones y redistribuye automáticamente.`
+  },
+  // AUDITORÍA
+  {
+    keys:['funnel','embudo','auditoría','auditoria','donde abandona','drop off','caída','tasa de calificación','etapas'],
+    resp:`**Funnel auditado en tiempo real** 🔍
+
+**Este período — 1,247 leads:**
+
+🟣 Conversación iniciada: 1,247 (100%)
+🔵 Calificada por VALE: 748 (60%)
+🟢 Demo agendada: 374 (30%)
+🟡 Propuesta enviada: 187 (15%)
+🔴 Negociación: 96 (7.7%)
+⭐ Cerrada ganada: 229 deals (18.4%)
+
+**Mayor drop-off: Etapa de calificación (−40%)**
+499 leads no responden cuando el bot pregunta tamaño de operación. Recomendación: reformular pregunta 3 del flujo.
+
+**Drop-off por hora:** 61% de abandonos entre 12–2pm (hora de almuerzo). Activar recordatorio automático a las 2:30pm.`
+  },
+  {
+    keys:['score','calidad','conversación auditada','82','puntuación'],
+    resp:`**Sistema de Score de Calidad** ⭐
+
+Cada conversación recibe un **score del 1–100** calculado automáticamente por:
+
+- ⏱️ Tiempo de primera respuesta del agente (peso 20%)
+- 🎯 Pertinencia de las respuestas al perfil del lead (peso 25%)
+- 📍 Etapa máxima alcanzada en el funnel (peso 30%)
+- 😊 Sentimiento detectado del lead (peso 15%)
+- 🔄 Seguimiento post-conversación (peso 10%)
+
+**Métricas actuales:**
+- Score promedio: **82/100** ↑ (+4pts vs semana anterior)
+- Conversaciones excelentes (>85): 312 (25%)
+- Conversaciones en riesgo (<50): 87 (7%)
+- Meta del período: 75/100 ✓ Superado`
+  },
+  // ALERTAS
+  {
+    keys:['alertas','alerta','riesgo','sin respuesta','abandono','4 alertas'],
+    resp:`**4 alertas activas ahora mismo** 🚨
+
+🔴 **CRÍTICA — Carlos Rodríguez (MX)**
+Lead de $12K sin respuesta hace 2h 40min. Score: 88/100. Acción: intervención manual recomendada.
+
+🔴 **CRÍTICA — Drop-off anormal en calificación**
++18% de abandono vs semana anterior en flujo México. Revisar pregunta 3 del flujo de calificación.
+
+🟡 **MEDIA — Meta Ads CO: baja calificación**
+Campaña "B2B Flota CO" calificando solo 38% vs promedio de 60%. Revisar segmentación de audiencia.
+
+🔵 **INFO — 5 demos sin seguimiento en SF**
+Demos realizadas esta semana sin avance en pipeline de Salesforce. Asignar rep de seguimiento.`
+  },
+  // INTELIGENCIA / ROI
+  {
+    keys:['roi','retorno','inversión','rentabilidad','qué canal','canal más','mejor canal'],
+    resp:`**ROI por canal — Este mes** 💰
+
+| Canal | Inversión | Leads | Deals | ROI |
+|---|---|---|---|---|
+| Google Ads | $8,960 | 499 | 97 | **4.8x ⭐** |
+| Meta Ads | $7,176 | 299 | 52 | 3.1x |
+| Web Orgánica | $0 | 187 | 44 | **∞** |
+| Directo | $0 | 125 | 36 | **∞** |
+
+💡 **Recomendación del sistema:**
+Mover 30% del presupuesto de Meta → Google Ads CO proyecta **+68 leads adicionales/mes** con el mismo presupuesto total.
+
+**ROI Total del ecosistema VALE este mes: $284K pipeline generado.**`
+  },
+  {
+    keys:['cuánto cuesta','cuanto cuesta','precio','pricing','plan','tarifa','costo'],
+    resp:`Para el costo exacto te recomiendo hablar directamente con Oscar 😊
+
+Lo que sí puedo decirte sobre el **modelo de VALE:**
+
+✅ Implementación en **2–4 semanas** (incluye configuración, integraciones y entrenamiento de agentes)
+✅ Sin límite de conversaciones ni tiempo por llamada
+✅ Modelo **SaaS mensual** adaptado al volumen de operación
+✅ Incluye los 3 frentes: Ejecución + Auditoría + Inteligencia
+✅ Soporte y optimización continua del equipo VintizAI
+
+El ROI típico de clientes actuales es **3x–5x** en los primeros 3 meses.
+
+📱 Contáctanos: **+57 300 464 0099** | oscar@vintizai.com`
+  },
+  // IMPLEMENTACIÓN
+  {
+    keys:['implementación','implementacion','tiempo','cuánto tiempo','cuanto tiempo','onboarding','2 semanas','4 semanas'],
+    resp:`**Implementación de VALE — Proceso completo** ⚙️
+
+**Semana 1–2: Configuración y diseño**
+- Mapeo de procesos, canales, volumen y pain points
+- Diseño del equipo IA personalizado para tu industria
+- Configuración de flujos y lógica condicional
+
+**Semana 2–3: Integración técnica**
+- Conexión WhatsApp Business API
+- Integración con CRM (Salesforce, HubSpot, etc.)
+- Configuración de atribución UTM por canal
+- Pruebas de calidad y ajustes finos
+
+**Semana 3–4: Go-live y entrenamiento**
+- Activación de agentes IA en producción
+- Entrenamiento del equipo humano en la plataforma
+- Monitoreo de primeras semanas en vivo
+
+**Resultado:** Ecosistema completo operando en **2–4 semanas.**`
+  },
+  // MÉTRICAS DEL DASHBOARD
+  {
+    keys:['métricas','metricas','kpi','dashboard','resumen','pipeline','cuántos leads','cuantos leads','hoy','mes'],
+    resp:`**Métricas del período actual** 📊
+
+**Overview general:**
+- Leads del mes: **1,247** ↑ +23% vs mes anterior
+- Tasa de conversión: **18.4%** (meta: 15%)
+- Pipeline activo: **$284,000 USD**
+- Demos agendadas: **38** ↑ +12 vs semana anterior
+
+**Ejecución:**
+- Conversaciones activas: 24
+- Primera respuesta VALE: 18 segundos (meta <30s ✓)
+- Resueltas 100% por IA: 74%
+- Handoffs con contexto completo: 93%
+
+**Auditoría:**
+- Score promedio: 82/100
+- Alertas activas: 4
+
+**Inteligencia:**
+- Mejor canal por ROI: Google Ads (4.8x)
+- País con mayor cierre: Colombia (22%)
+- Predicción próximos 30 días: 312 leads`
+  },
+  // PAÍSES / LATAM
+  {
+    keys:['latam','colombia','mexico','perú','peru','países','países activos','donde opera','donde funciona'],
+    resp:`**VALE opera en toda LATAM, USA y Canadá** 🌎
+
+**Países activos en este dashboard:**
+🇨🇴 **Colombia** — 487 leads · 22% cierre · Rep: Camilo R. · *Mejor desempeño*
+🇲🇽 **México** — 512 leads · 19% cierre · Rep: Fernanda M. · *Mayor volumen*
+🇵🇪 **Perú** — 248 leads · 14% cierre · Rep: Rodrigo V. · *En crecimiento*
+
+**VALE también opera en:**
+🇺🇸 USA (español e inglés) · 🇨🇦 Canadá · 🇦🇷 Argentina · 🇨🇱 Chile · 🇪🇨 Ecuador · 🇵🇦 Panamá · 🇩🇴 República Dominicana
+
+**Características por país:**
+- Acento local adaptado (VALE no suena genérico)
+- Horarios de atención configurados por zona horaria
+- Lógica de enrutamiento por prefijo telefónico y geolocalización`
+  },
+  // COMPARATIVO VS BOT TRADICIONAL
+  {
+    keys:['bot tradicional','chatbot','diferencia','ventaja','vs bot','por qué vale','por que vale','no somos un bot'],
+    resp:`**VALE vs Bot tradicional** — Por qué somos diferentes 🥊
+
+❌ **Bot tradicional:**
+- Responde preguntas frecuentes con botones
+- Sin memoria entre sesiones
+- Sin integración real con CRM
+- Métricas de vanidad ("conversaciones iniciadas")
+- No sabe de dónde viene el lead
+- Flujos rígidos que no escalan
+
+✅ **Ecosistema VALE:**
+- Agentes IA que entienden contexto y toman decisiones
+- Atribución completa (sabe de qué campaña viene cada lead)
+- Integración nativa con Salesforce en tiempo real
+- Auditoría del 100% de conversaciones con score
+- Predicción de cierre por lead
+- Flujos condicionales que tú controlas y escalas
+- ROI medible: costo por adquisición real
+
+**La diferencia:** un bot reacciona, VALE **convierte.**`
+  },
+  // HANDOFF
+  {
+    keys:['handoff','humano','transferencia','agente humano','cuando transfiere','app movil','app móvil'],
+    resp:`**Handoff inteligente a humano** 🤝
+
+Cuando el lead está listo o la situación lo requiere, VALE transfiere al vendedor humano **con todo el contexto:**
+
+📋 **Lo que recibe el rep humano:**
+- Nombre, empresa, país y fuente del lead
+- Resumen de la conversación IA (puntos clave)
+- Score del lead y probabilidad de cierre
+- Historial de objeciones detectadas
+- Etapa actual en Salesforce
+
+🎯 **Cuándo se activa el handoff:**
+- Lead solicita hablar con humano
+- Negociación de precio (38% de transfers)
+- Demo solicitada (31%)
+- Consulta técnica específica (22%)
+- Score de intención de compra >80%
+
+📱 **La app:** disponible para móvil y web. El rep recibe notificación push con el contexto completo y puede continuar la conversación en caliente.
+
+**Hoy: 47 handoffs · 93% con contexto completo**`
+  },
+  // VintizAI empresa
+  {
+    keys:['vintizai','quién es vintizai','quien es vintizai','oscar','ceo','empresa','fundador','bogotá','colombia empresa'],
+    resp:`**VintizAI** — La empresa detrás de VALE 🏢
+
+- **Fundador y CEO:** Oscar Javier Romero Agudelo
+- **Sede:** Bogotá D.C., Colombia
+- **Contacto:** +57 300 464 0099
+- **Fundada:** 2024
+
+**Nuestra filosofía:**
+No creemos en bots. Construimos **ecosistemas de IA** que resuelven arquitecturas completas de conversión B2B.
+
+**Capacidades:**
+- Agentes de voz IA (outbound e inbound sin límite de tiempo)
+- Agentes de chat (WhatsApp, Instagram, Facebook, Web)
+- Auditoría automática del 100% de conversaciones
+- Business Intelligence con analítica predictiva
+- Implementación en 2–4 semanas
+- Operación en LATAM, USA y Canadá
+
+**Slogan:** Ejecución · Auditoría · Inteligencia`
+  },
+  // FALLBACK
+  {
+    keys:['hola','buenos días','buenas','hey','hi'],
+    resp:`¡Hola! 👋 Soy VALE, el agente IA con conocimiento 360° del ecosistema VintizAI.
+
+Puedo ayudarte con:
+- 📊 Métricas y KPIs del dashboard
+- 🔍 Análisis del funnel y auditoría
+- 💡 Insights de inteligencia de negocios
+- 🔗 Integraciones (Salesforce, WhatsApp, etc.)
+- 🌎 Información de países y enrutamiento
+- ⚡ Estado de conversaciones en vivo
+- 🤖 Capacidades del ecosistema VALE
+
+¿Por dónde empezamos?`
+  }
+];
+
+function getKBResponse(msg){
+  const m=msg.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  for(const entry of KB){
+    if(entry.keys.some(k=>m.includes(k.normalize('NFD').replace(/[\u0300-\u036f]/g,'')))){
+      return entry.resp;
+    }
+  }
+  return `Buena pregunta 🤔 No tengo una respuesta específica para eso en mi base de conocimiento actual.\n\nPara una respuesta detallada, te recomiendo contactar directamente al equipo VintizAI:\n\n📱 **+57 300 464 0099**\n📧 **oscar@vintizai.com**\n\nO puedes preguntarme sobre: métricas del dashboard, integraciones, cómo funciona VALE, ROI por canal, o cualquier tema del ecosistema. 💡`;
+}
+
+function formatResponse(text){
+  return text
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\n/g,'<br>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>');
+}
+
+// ── CHAT LOGIC ──
+let chatOpen=false;
+
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chatPanel').classList.toggle('open',chatOpen);
+  document.getElementById('fabBtn').textContent=chatOpen?'✕':'💬';
+  if(chatOpen){
+    document.getElementById('chatNotif').style.display='none';
+    document.getElementById('chatInput').focus();
+  } else {
+    document.getElementById('fabBtn').innerHTML='💬<span class="fab-notif" id="chatNotif" style="display:none">1</span>';
+  }
+}
+
+function appendMsg(role,text){
+  const msgs=document.getElementById('chatMessages');
+  const div=document.createElement('div');
+  div.className='msg msg-'+role;
+  if(role==='bot'){
+    div.innerHTML='<div class="msg-bot-name">VALE · Agente IA</div><div class="msg-bubble">'+formatResponse(text)+'</div>';
+  } else {
+    div.innerHTML='<div class="msg-bubble">'+text+'</div>';
+  }
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function showTyping(){
+  const msgs=document.getElementById('chatMessages');
+  const t=document.createElement('div');
+  t.className='msg msg-bot';t.id='typingIndicator';
+  t.innerHTML='<div class="msg-bot-name">VALE · Agente IA</div><div class="msg-bubble typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+  msgs.appendChild(t);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function removeTyping(){
+  const t=document.getElementById('typingIndicator');
+  if(t)t.remove();
+}
+
+function sendMessage(){
+  const inp=document.getElementById('chatInput');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  inp.value='';
+  document.getElementById('chatChips').style.display='none';
+  appendMsg('user',txt);
+  showTyping();
+  const delay=600+Math.random()*800;
+  setTimeout(()=>{
+    removeTyping();
+    const resp=getKBResponse(txt);
+    appendMsg('bot',resp);
+  },delay);
+}
+
+function sendChip(el){
+  const txt=el.textContent;
+  document.getElementById('chatInput').value=txt;
+  sendMessage();
+}
+
+// ── ANIMATE PROGRESS BARS ON VIEW CHANGE ──
+setTimeout(()=>{
+  document.querySelectorAll('.pbar-fill').forEach(b=>{
+    const w=b.style.width;b.style.width='0%';
+    setTimeout(()=>{b.style.width=w;},200);
+  });
+},400);
+
+
+// ══════════════════════════════════════════════════
+// HANDOFF MODAL LOGIC
+// ══════════════════════════════════════════════════
+const CONV_DATA = {
+  CR:{
+    name:'Carlos Rodríguez',country:'🇲🇽 México',source:'Google Ads',stage:'Calificando',
+    score:87,valor:'$12,000 USD',tiempo:'22 min',
+    summary:'Lead con alto potencial de cierre. Trabaja en empresa de logística con flota de 45 unidades. Está evaluando soluciones de automatización comercial para su equipo de ventas en LATAM. Mostró interés explícito en la integración con Salesforce y el módulo de atribución multi-fuente. Score de intención de compra: 87/100.',
+    sf:'Oportunidad creada en Salesforce hace 18 min · Etapa: Calificación · Valor estimado: $12,000 USD · Campaña: G_Ads_B2B_MX_Mar26 · Sin actividad previa en SF.',
+    objeciones:['Tiempo de implementación','¿Cuánto tiempo tarda?','Precio por usuario'],
+    timeline:[
+      {icon:'💬',bg:'var(--v100)',text:'<strong>Lead inició conversación</strong> — escribió directamente al número de WhatsApp desde anuncio de Google',time:'hace 22 min'},
+      {icon:'🤖',bg:'var(--c100)',text:'<strong>VALE calificó al lead:</strong> detectó empresa de logística, 45 vehículos, presupuesto disponible Q2 2026',time:'hace 18 min'},
+      {icon:'📋',bg:'var(--g100)',text:'<strong>Salesforce actualizado</strong> — oportunidad creada automáticamente con fuente UTM y contexto de conversación',time:'hace 16 min'},
+      {icon:'❓',bg:'var(--a100)',text:'<strong>Objeción detectada:</strong> preguntó por el tiempo de implementación — VALE respondió "2-4 semanas con acompañamiento"',time:'hace 9 min'},
+      {icon:'⭐',bg:'var(--v100)',text:'<strong>Score alcanzó 87/100</strong> — sistema recomienda intervención humana para cierre',time:'hace 4 min'},
+    ]
+  },
+  AL:{
+    name:'Ana López',country:'🇨🇴 Colombia',source:'Meta Ads',stage:'Demo Agendada',
+    score:96,valor:'$7,200 USD',tiempo:'5 min',
+    summary:'Lead de altísima intención. Directora de Marketing B2B en empresa de SaaS con operaciones en Colombia y México. Ya tuvo contacto previo con la marca en LinkedIn. Demo agendada para mañana miércoles a las 3pm. Solicita ver el módulo de auditoría y atribución en vivo. Score: 96/100.',
+    sf:'Oportunidad actualizada · Etapa: Demo Agendada · Reunión en calendario: mié 4 mar, 3pm · CRM sincronizado hace 3 minutos · Pipeline: $7,200 USD.',
+    objeciones:['¿Tienen clientes B2B SaaS?','¿Dashboard en tiempo real?'],
+    timeline:[
+      {icon:'📘',bg:'var(--c100)',text:'<strong>Lead llegó vía Meta Ads</strong> — campaña "Growth B2B LATAM" · UTM capturado',time:'hace 5 min'},
+      {icon:'🤖',bg:'var(--v100)',text:'<strong>Valentina calificó</strong> — detectó perfil Marketing Director, empresa SaaS, necesidad de dashboard BI',time:'hace 4 min'},
+      {icon:'📅',bg:'var(--g100)',text:'<strong>Demo agendada</strong> — mié 4 mar a las 3:00pm. Confirmación enviada por WhatsApp y correo',time:'hace 2 min'},
+      {icon:'🔗',bg:'var(--g100)',text:'<strong>SF sync</strong> — oportunidad creada · Rep CO asignado automáticamente · Alerta enviada a Camilo',time:'hace 1 min'},
+    ]
+  },
+  MP:{
+    name:'Miguel Paredes',country:'🇵🇪 Perú',source:'Web Orgánica',stage:'Propuesta en Revisión',
+    score:54,valor:'$8,400 USD',tiempo:'8 min',
+    summary:'Lead en etapa de propuesta. Gerente comercial en importadora B2B en Perú. Revisó la propuesta enviada hace 3 días pero aún no responde. Objeción principal: integración con su ERP local. Necesita validación técnica del equipo IT. Score ha bajado de 78 a 54 en los últimos 2 días.',
+    sf:'Etapa: Propuesta Enviada · Propuesta enviada: 28 feb 2026 · Sin respuesta desde entonces · Próximo paso recomendado: llamada de seguimiento urgente.',
+    objeciones:['Integración con ERP local','Validación IT','¿Tienen casos en Perú?'],
+    timeline:[
+      {icon:'🌐',bg:'var(--g100)',text:'<strong>Lead orgánico</strong> — llegó vía búsqueda "ecosistema WhatsApp B2B Perú" en Google',time:'hace 8 días'},
+      {icon:'🤖',bg:'var(--v100)',text:'<strong>VALE calificó</strong> — importadora B2B, 12 vendedores, operación en Lima y Arequipa',time:'hace 7 días'},
+      {icon:'📄',bg:'var(--a100)',text:'<strong>Propuesta enviada</strong> — $8,400 USD/año. Documento entregado con casos de uso B2B',time:'hace 3 días'},
+      {icon:'⚠️',bg:'var(--r100)',text:'<strong>Score cayó</strong> — de 78 a 54. Sin actividad en 3 días. Riesgo de abandono',time:'hace 1 día'},
+    ]
+  },
+  JM:{
+    name:'Jorge Medina',country:'🇨🇴 Colombia',source:'Google Ads',stage:'Sin Respuesta',
+    score:22,valor:'$5,100 USD',tiempo:'19 min',
+    summary:'Lead en riesgo de abandono. Inició conversación pero dejó de responder en la pregunta sobre el tamaño de su operación. Perfil: empresa de servicios en Bogotá. El bot detectó resistencia al compartir información. Intervención humana recomendada urgente.',
+    sf:'Oportunidad creada · Etapa: Inicial · Sin avance · Alerta activa de auditoría · Riesgo de pérdida detectado.',
+    objeciones:['No quiso dar info de empresa','Fría en canal WhatsApp'],
+    timeline:[
+      {icon:'📣',bg:'var(--v100)',text:'<strong>Lead llegó vía Google Ads</strong> — campaña "B2B WhatsApp Colombia"',time:'hace 19 min'},
+      {icon:'🤖',bg:'var(--c100)',text:'<strong>VALE inició calificación</strong> — preguntó tamaño del equipo comercial',time:'hace 17 min'},
+      {icon:'🔇',bg:'var(--r100)',text:'<strong>Lead dejó de responder</strong> — último mensaje hace 15 minutos. Sin reacción a mensaje de seguimiento',time:'hace 15 min'},
+      {icon:'🚨',bg:'var(--r100)',text:'<strong>Alerta de auditoría activada</strong> — Score: 22/100 · Intervención humana urgente recomendada',time:'hace 5 min'},
+    ]
+  }
+};
+
+function openHandoff(code,name,country,source,stage,c1,c2,score,valor,tiempo){
+  const d=CONV_DATA[code]||{};
+  const ov=document.getElementById('hfOverlay');
+  // Header
+  document.getElementById('hfAv').style.background='linear-gradient(135deg,'+c1+','+c2+')';
+  document.getElementById('hfName').textContent=d.name||name;
+  document.getElementById('hfMeta').textContent=(d.country||country)+' · '+( d.source||source)+' · Valentina IA';
+  // KPIs
+  const sc=d.score||parseInt(score);
+  const scEl=document.getElementById('hfScore');
+  scEl.textContent=sc+'/100';
+  scEl.style.color=sc>=80?'var(--g500)':sc>=50?'var(--a500)':'var(--r500)';
+  document.getElementById('hfValor').textContent=d.valor||('$'+parseInt(valor).toLocaleString()+' USD');
+  document.getElementById('hfTiempo').textContent=d.tiempo||(tiempo+' min');
+  // Summary
+  document.getElementById('hfSummary').textContent=d.summary||'Resumen no disponible.';
+  // SF
+  document.getElementById('hfSF').textContent=d.sf||'Sin datos en Salesforce aún.';
+  // Objeciones
+  const objEl=document.getElementById('hfObjeciones');
+  objEl.innerHTML='';
+  (d.objeciones||[]).forEach(o=>{const s=document.createElement('span');s.className='hf-obj';s.textContent='⚠ '+o;objEl.appendChild(s);});
+  if(!d.objeciones||!d.objeciones.length) objEl.innerHTML='<span style="font-size:0.78rem;color:var(--txtm)">Sin objeciones detectadas</span>';
+  // Timeline
+  const tlEl=document.getElementById('hfTimeline');
+  tlEl.innerHTML='';
+  (d.timeline||[]).forEach(ev=>{
+    const item=document.createElement('div');item.className='hf-tl-item';
+    item.innerHTML='<div class="hf-tl-dot" style="background:'+ev.bg+'">'+ev.icon+'</div><div style="flex:1"><div class="hf-tl-text">'+ev.text+'</div></div><div class="hf-tl-time">'+ev.time+'</div>';
+    tlEl.appendChild(item);
+  });
+  // Reset rep select
+  document.getElementById('hfRep').value='';
+  // Open
+  ov.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeHandoff(){
+  document.getElementById('hfOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function confirmHandoff(){
+  const rep=document.getElementById('hfRep').value;
+  if(!rep){valAlert('⚠ Selecciona un ejecutivo para el traspaso');return;}
+  const repNames={camilo:'Camilo Rodríguez (CO)',fernanda:'Fernanda Morales (MX)',rodrigo:'Rodrigo Vargas (PE)',oscar:'Oscar Romero (CEO)'};
+  closeHandoff();
+  valAlert('🤝 Traspaso confirmado → '+repNames[rep]+' · Notificación enviada · SF actualizado ✓');
+}
+
+document.getElementById('hfOverlay').addEventListener('click',function(e){if(e.target===this)closeHandoff();});
+
+buildFabs('overview');
+</script>
+
+<!-- ═══ HANDOFF MODAL ═══ -->
+<div class="hf-overlay" id="hfOverlay">
+  <div class="hf-box">
+    <div class="hf-head">
+      <div class="hf-head-av" id="hfAv">👤</div>
+      <div>
+        <div class="hf-head-name" id="hfName">—</div>
+        <div class="hf-head-meta" id="hfMeta">—</div>
+      </div>
+      <button class="hf-close" onclick="closeHandoff()">✕</button>
+    </div>
+    <div class="hf-body">
+
+      <!-- KPIs rápidos -->
+      <div class="hf-section">
+        <div class="hf-section-title">Resumen del Lead</div>
+        <div class="hf-kpi-row">
+          <div class="hf-kpi"><div class="hf-kpi-val" id="hfScore">—</div><div class="hf-kpi-lbl">SCORE IA</div></div>
+          <div class="hf-kpi"><div class="hf-kpi-val" id="hfValor">—</div><div class="hf-kpi-lbl">VALOR EST.</div></div>
+          <div class="hf-kpi"><div class="hf-kpi-val" id="hfTiempo">—</div><div class="hf-kpi-lbl">EN CONV.</div></div>
+        </div>
+        <div style="background:var(--bgs);border:1px solid var(--cb);border-radius:11px;padding:12px 14px;font-size:0.79rem;color:var(--txt2);line-height:1.6" id="hfSummary">—</div>
+      </div>
+
+      <!-- Timeline de la conversación -->
+      <div class="hf-section">
+        <div class="hf-section-title">Timeline de la Conversación</div>
+        <div class="hf-timeline" id="hfTimeline"></div>
+      </div>
+
+      <!-- Objeciones detectadas -->
+      <div class="hf-section">
+        <div class="hf-section-title">Objeciones Detectadas por VALE IA</div>
+        <div class="hf-objeciones" id="hfObjeciones"></div>
+      </div>
+
+      <!-- Contexto Salesforce -->
+      <div class="hf-section">
+        <div class="hf-section-title">Contexto Salesforce</div>
+        <div style="background:var(--g100);border:1px solid rgba(16,185,129,0.18);border-radius:11px;padding:12px 14px;font-size:0.78rem;color:#047857;line-height:1.6" id="hfSF">—</div>
+      </div>
+
+      <!-- Asignar rep -->
+      <div class="hf-section">
+        <div class="hf-section-title">Asignar a Ejecutivo Humano</div>
+        <select class="hf-rep-select" id="hfRep">
+          <option value="">— Seleccionar representante —</option>
+          <option value="camilo">🇨🇴 Camilo Rodríguez — Rep Colombia · Cierre 22%</option>
+          <option value="fernanda">🇲🇽 Fernanda Morales — Rep México · Cierre 19%</option>
+          <option value="rodrigo">🇵🇪 Rodrigo Vargas — Rep Perú · Cierre 14%</option>
+          <option value="oscar">⭐ Oscar Romero — CEO (deals premium)</option>
+        </select>
+        <div style="background:var(--v50);border:1px solid var(--cb);border-radius:10px;padding:10px 13px;font-size:0.74rem;color:var(--txt3);line-height:1.5">
+          <strong style="color:var(--v600)">Al confirmar el traspaso:</strong> el ejecutivo recibirá una notificación push con todo este contexto. La conversación se marcará como "En manos humanas" en el dashboard y en Salesforce.
+        </div>
+      </div>
+
+      <div class="hf-actions">
+        <button onclick="closeHandoff()" style="padding:10px 20px;border-radius:12px;background:var(--bgs);border:1.5px solid var(--cb);color:var(--txt3);font-size:0.82rem;font-weight:700;cursor:pointer;font-family:var(--fb)">Cancelar</button>
+        <button onclick="confirmHandoff()" style="padding:10px 22px;border-radius:12px;background:linear-gradient(135deg,var(--v700),var(--v400));color:#fff;border:none;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:var(--fb);box-shadow:0 4px 16px rgba(124,58,237,0.35)">🤝 Confirmar Traspaso</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
